@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Раздел 1 · Действительные числа — интерактивный конспект и тренажёр</title>
+<meta name="description" content="Интерактивный конспект-тренажёр: натуральные, целые, рациональные и действительные числа, погрешности, верные цифры, строгие правила округления. Работает офлайн.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1426'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Georgia' fill='%234d7dff' text-anchor='middle'%3E%E2%84%9D%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ ПАЛИТРА ============ */
+:root,html[data-theme="dark"]{
+  --bg0:#070b17;--bg1:#0d1426;--bg2:#141d36;--bg3:#1c2747;
+  --ink:#eaeefb;--muted:#9aa7cc;--faint:#67749f;
+  --line:rgba(148,166,220,.14);--line2:rgba(148,166,220,.28);
+  --grid-c:rgba(148,166,220,.065);--nav-bg:rgba(8,12,25,.84);
+  --blue:#4d7dff;--blue-t:rgba(77,125,255,.14);--blue-b:rgba(77,125,255,.45);
+  --cyan:#39c6ff;--cyan-t:rgba(57,198,255,.12);--cyan-b:rgba(57,198,255,.42);
+  --violet:#a06bff;--violet-t:rgba(160,107,255,.14);--violet-b:rgba(160,107,255,.45);
+  --green:#3ddc97;--green-t:rgba(61,220,151,.12);--green-b:rgba(61,220,151,.45);
+  --amber:#ffb020;--amber-t:rgba(255,176,32,.12);--amber-b:rgba(255,176,32,.45);
+  --magenta:#ff5d8f;--magenta-t:rgba(255,93,143,.12);--magenta-b:rgba(255,93,143,.45);
+  --red:#ff4d6d;--red-t:rgba(255,77,109,.13);--red-b:rgba(255,77,109,.5);
+  --shadow:0 18px 50px rgba(2,5,16,.55);--blob-op:.5;--ease:cubic-bezier(.22,.9,.28,1);
+}
+html[data-theme="light"]{
+  --bg0:#eef1f9;--bg1:#ffffff;--bg2:#f3f5fc;--bg3:#e7ecfa;
+  --ink:#1a2340;--muted:#57648f;--faint:#8b96bb;
+  --line:rgba(40,60,120,.13);--line2:rgba(40,60,120,.25);
+  --grid-c:rgba(40,60,120,.075);--nav-bg:rgba(255,255,255,.88);
+  --blue:#2f5fe6;--blue-t:rgba(47,95,230,.1);--blue-b:rgba(47,95,230,.4);
+  --cyan:#0d84c4;--cyan-t:rgba(13,132,196,.1);--cyan-b:rgba(13,132,196,.4);
+  --violet:#7a3fe6;--violet-t:rgba(122,63,230,.1);--violet-b:rgba(122,63,230,.4);
+  --green:#0b9a66;--green-t:rgba(11,154,102,.11);--green-b:rgba(11,154,102,.42);
+  --amber:#b57700;--amber-t:rgba(214,148,10,.13);--amber-b:rgba(190,128,0,.45);
+  --magenta:#d6336c;--magenta-t:rgba(214,51,108,.1);--magenta-b:rgba(214,51,108,.4);
+  --red:#d92d4f;--red-t:rgba(217,45,79,.1);--red-b:rgba(217,45,79,.45);
+  --shadow:0 14px 36px rgba(30,45,90,.13);--blob-op:.3;
+}
+/* ============ БАЗА ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden;transition:background .35s,color .35s}
+::selection{background:var(--blue);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--blue-b) var(--bg2)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--violet));border-radius:8px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--cyan),var(--magenta))}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.mono,.fm,.fmi{font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+/* темы секций */
+.t-blue{--acc:var(--blue);--acc-t:var(--blue-t);--acc-b:var(--blue-b)}
+.t-cyan{--acc:var(--cyan);--acc-t:var(--cyan-t);--acc-b:var(--cyan-b)}
+.t-violet{--acc:var(--violet);--acc-t:var(--violet-t);--acc-b:var(--violet-b)}
+.t-green{--acc:var(--green);--acc-t:var(--green-t);--acc-b:var(--green-b)}
+.t-amber{--acc:var(--amber);--acc-t:var(--amber-t);--acc-b:var(--amber-b)}
+.t-magenta{--acc:var(--magenta);--acc-t:var(--magenta-t);--acc-b:var(--magenta-b)}
+.t-red{--acc:var(--red);--acc-t:var(--red-t);--acc-b:var(--red-b)}
+/* ============ НАВИГАЦИЯ ============ */
+#nav{position:fixed;inset:0 0 auto;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:21px;box-shadow:0 6px 18px rgba(77,125,255,.4)}
+.logo small{font:600 10px/1.2 "Segoe UI",sans-serif;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;display:block}
+#navLinks{display:flex;align-items:center;gap:2px;margin-left:auto}
+#navLinks a{position:relative;display:flex;align-items:center;gap:5px;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;transition:.2s}
+#navLinks a i{font-style:normal;font-family:Consolas,monospace;font-size:10px;color:var(--faint)}
+#navLinks a:hover{color:var(--ink);background:var(--bg2)}
+#navLinks a.act{color:var(--ink)}
+#navLinks a.act::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--magenta))}
+#navLinks a .ndot{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:0;transition:.3s;box-shadow:0 0 8px var(--green)}
+#navLinks a .ndot.on{opacity:1}
+#navLinks a.hot{color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 4px 14px rgba(77,125,255,.35)}
+#navLinks a.hot i{color:rgba(255,255,255,.7)}
+.nav-ctl{display:flex;gap:8px;margin-left:10px}
+.iconbtn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;transition:.2s;color:var(--muted)}
+.iconbtn:hover{color:var(--ink);border-color:var(--blue-b);transform:translateY(-1px)}
+.iconbtn.off{color:var(--red);border-color:var(--red-b);background:var(--red-t)}
+#menuBtn{display:none}
+#scrollProgress{position:absolute;left:0;bottom:-1px;height:2.5px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--magenta));box-shadow:0 0 10px var(--violet-b);transition:width .1s linear}
+/* ============ HERO ============ */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;padding:130px 0 230px;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--grid-c) 1px,transparent 1px),linear-gradient(90deg,var(--grid-c) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--blob-op);pointer-events:none}
+.blob.b1{width:560px;height:560px;left:-160px;top:-120px;background:radial-gradient(circle,var(--blue),transparent 65%);animation:blobmove 16s ease-in-out infinite alternate}
+.blob.b2{width:480px;height:480px;right:-120px;top:6%;background:radial-gradient(circle,var(--violet),transparent 65%);animation:blobmove 20s ease-in-out infinite alternate-reverse}
+.blob.b3{width:420px;height:420px;left:34%;bottom:-8%;background:radial-gradient(circle,var(--magenta),transparent 65%);animation:blobmove 24s ease-in-out infinite alternate}
+@keyframes blobmove{to{transform:translate(70px,50px) scale(1.12)}}
+.symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.symbols span{position:absolute;font-family:Georgia,serif;opacity:.16;animation:floaty var(--dur,10s) ease-in-out infinite alternate;will-change:transform}
+@keyframes floaty{to{transform:translateY(-26px) rotate(6deg)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--blue-b);background:var(--blue-t);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.kicker .ic{width:15px;height:15px;color:var(--cyan)}
+.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.12;margin:22px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),var(--blue) 40%,var(--violet) 75%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:17.5px;max-width:56ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:13.5px}
+.hero-stats b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--ink)}
+.hero-stats b span{color:var(--cyan)}
+#heroCanvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;z-index:1}
+/* карточка прогресса */
+.progress-card{background:var(--bg1);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
+.progress-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--green),var(--cyan),var(--blue),var(--violet))}
+.pc-top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.ring-wrap{position:relative;width:84px;height:84px;flex:none}
+.ring-wrap svg{width:84px;height:84px}
+.ring-bg{fill:none;stroke:var(--bg3);stroke-width:8}
+#ringFg{fill:none;stroke:url(#ringGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .8s var(--ease)}
+#ringPct{position:absolute;inset:0;display:grid;place-items:center;font:700 19px Georgia,serif}
+.pc-top h3{font-size:19px}
+.pc-top p{font-size:12.5px;color:var(--muted)}
+#progressList{display:flex;flex-direction:column;gap:2px}
+#progressList a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.2s}
+#progressList a:hover{background:var(--bg2);color:var(--ink)}
+#progressList a i{font-style:normal;font-family:Consolas,monospace;font-size:11px;color:var(--faint);width:20px}
+.pdot{width:9px;height:9px;border-radius:50%;border:2px solid var(--line2);flex:none;transition:.3s}
+.pdot.on{background:var(--green);border-color:var(--green);box-shadow:0 0 9px var(--green-b)}
+.pc-foot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#heroTrainerStat b{color:var(--amber)}
+/* ============ КНОПКИ / ФОРМЫ ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;transition:.2s var(--ease);text-decoration:none}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc-b,var(--blue-b));box-shadow:0 8px 22px rgba(10,20,50,.25)}
+.btn:active{transform:translateY(0)}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent;color:#fff;box-shadow:0 10px 26px rgba(77,125,255,.38)}
+.btn.pri:hover{box-shadow:0 14px 32px rgba(122,80,255,.45)}
+.btn.soft{background:var(--acc-t,var(--blue-t));border-color:var(--acc-b,var(--blue-b))}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:default;transform:none!important;box-shadow:none!important}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(77,125,255,.14)}}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--acc-b,var(--blue-b))}
+.chip.on{background:var(--acc-t,var(--blue-t));border-color:var(--acc-b,var(--blue-b));color:var(--ink)}
+.chip .sw{width:9px;height:9px;border-radius:3px;background:var(--sc,var(--blue))}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{padding:8px 15px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;transition:.18s}
+.seg button.on{background:var(--acc-t,var(--blue-t));color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc-b,var(--blue-b))}
+.inp{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:10px 13px;color:var(--ink);font-family:Consolas,monospace;font-size:15.5px;width:100%;transition:.2s}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-t)}
+.inp::placeholder{color:var(--faint)}
+select.inp{font-family:inherit;cursor:pointer}
+label.lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--acc,var(--blue)) var(--fill,50%),var(--bg3) var(--fill,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--acc,var(--blue));box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:4px solid var(--acc,var(--blue));cursor:grab}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.stp button{width:34px;height:36px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;transition:.15s}
+.stp button:hover{background:var(--acc-t,var(--blue-t));color:var(--ink)}
+.stp b{min-width:46px;text-align:center;font-family:Consolas,monospace;font-size:15px}
+/* ============ СЕКЦИИ ============ */
+section.topic{padding:92px 0 78px;position:relative;scroll-margin-top:76px}
+section.topic::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:radial-gradient(ellipse 60% 100% at 18% 0%,var(--acc-t),transparent 70%);pointer-events:none;opacity:.7}
+.shead{display:flex;gap:24px;align-items:flex-start;margin-bottom:34px;position:relative}
+.snum{font:700 76px/0.9 Georgia,serif;color:var(--acc-t);-webkit-text-stroke:1.5px var(--acc-b);flex:none;user-select:none}
+@supports not (-webkit-text-stroke:1px red){.snum{color:var(--acc-b)}}
+.shead .kick{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--acc-t);border:1px solid var(--acc-b);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.shead h2{font-size:clamp(26px,3vw,38px);line-height:1.15;margin-bottom:10px}
+.shead .lede{font-size:16px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.grid2.wide-l{grid-template-columns:1.05fr .95fr}
+.grid2.wide-r{grid-template-columns:.92fr 1.08fr}
+.sticky-col{position:sticky;top:88px;display:flex;flex-direction:column;gap:18px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--bg1);border:1px solid var(--line);border-left:3px solid var(--acc-b,var(--blue-b));border-radius:15px;padding:18px 21px;position:relative}
+.card h3{font-size:18.5px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.card p{color:var(--muted);font-size:14.8px}
+.card p+p{margin-top:8px}
+.card p b,.card li b{color:var(--ink)}
+.card ul{margin:8px 0 0 18px;color:var(--muted);font-size:14.5px}
+.card li{margin:4px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--acc-t,var(--blue-t));border:1px solid var(--acc-b,var(--blue-b));color:var(--ink)}
+.fm{font-size:15.5px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;margin:10px 0 2px;overflow-x:auto;white-space:nowrap}
+.fm.wrap-ok{white-space:normal}
+.fmi{color:var(--acc,var(--cyan));font-size:.97em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-family:Consolas,monospace;margin:0 3px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 5px}
+.frac>span:last-child{padding:0 5px}
+.cases{display:inline-flex;align-items:center;gap:8px}
+.cases::before{content:"{";font-size:2.2em;font-weight:300;line-height:1}
+.cases>span{display:flex;flex-direction:column;text-align:left;font-size:.92em;line-height:1.5}
+.co{display:flex;gap:12px;padding:14px 16px;border-radius:13px;font-size:14.3px;border:1px solid;align-items:flex-start}
+.co .ic{width:19px;height:19px;margin-top:2px}
+.co.info{background:var(--cyan-t);border-color:var(--cyan-b)}.co.info .ic{color:var(--cyan)}
+.co.warn{background:var(--amber-t);border-color:var(--amber-b)}.co.warn .ic{color:var(--amber)}
+.co.ok{background:var(--green-t);border-color:var(--green-b)}.co.ok .ic{color:var(--green)}
+.co.bad{background:var(--red-t);border-color:var(--red-b)}.co.bad .ic{color:var(--red)}
+.co b{color:var(--ink)}.co{color:var(--muted)}
+.steps{font-family:Consolas,monospace;font-size:13.8px;background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:12px 15px;margin-top:10px;color:var(--muted);overflow-x:auto}
+.steps b{color:var(--acc,var(--cyan))}
+.steps .row{display:block;margin:2px 0;white-space:nowrap}
+/* виджеты */
+.widget{background:var(--bg1);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.whead{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--acc-t),transparent)}
+.whead .wic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--acc-t);border:1px solid var(--acc-b);color:var(--acc,var(--blue));flex:none}
+.whead h3{font-size:16.5px;font-family:"Segoe UI",sans-serif;font-weight:700}
+.whead p{font-size:12.3px;color:var(--muted)}
+.wbody{padding:20px}
+.wfoot{padding:11px 20px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--faint)}
+.wrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.wrow>div{flex:1;min-width:110px}
+.out-big{font-family:Consolas,monospace;font-size:23px;font-weight:700;color:var(--acc,var(--cyan));word-break:break-all}
+.out-mid{font-family:Consolas,monospace;font-size:16px;word-break:break-all}
+.per{color:var(--amber);background:var(--amber-t);border-radius:5px;padding:0 3px;font-weight:700}
+.exp-box{max-height:120px;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:Consolas,monospace;font-size:16.5px;line-height:1.8;word-break:break-all;margin-top:12px}
+.badge-kind{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}
+.badge-kind.fin{background:var(--green-t);border:1px solid var(--green-b);color:var(--green)}
+.badge-kind.pure{background:var(--violet-t);border:1px solid var(--violet-b);color:var(--violet)}
+.badge-kind.mix{background:var(--amber-t);border:1px solid var(--amber-b);color:var(--amber)}
+.preset-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.preset-row .chip{font-family:Consolas,monospace;font-size:12.5px;padding:5px 11px}
+.err-msg{color:var(--red);font-size:13px;margin-top:8px}
+/* числовая прямая */
+.nl-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.nl-toolbar .sp{flex:1}
+.nl-wrap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+#nlCanvas{display:block;width:100%;height:280px;cursor:grab;touch-action:none}
+#nlCanvas.grabbing{cursor:grabbing}
+.nl-info{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:86px;font-size:14px;color:var(--muted)}
+.nl-info h4{font-size:16px;color:var(--ink);margin-bottom:5px;font-family:Consolas,monospace}
+.setchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.setchip{padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--line2);color:var(--faint)}
+.setchip.yes{color:var(--ink)}
+.setchip.yes.n{background:var(--green-t);border-color:var(--green-b)}
+.setchip.yes.z{background:var(--blue-t);border-color:var(--blue-b)}
+.setchip.yes.q{background:var(--violet-t);border-color:var(--violet-b)}
+.setchip.yes.i{background:var(--magenta-t);border-color:var(--magenta-b)}
+.setchip.yes.r{background:var(--amber-t);border-color:var(--amber-b)}
+/* законы */
+.law-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.law-card{background:var(--bg1);border:1px solid var(--line);border-radius:13px;padding:13px 15px;transition:.2s}
+.law-card:hover{border-color:var(--acc-b);transform:translateY(-2px)}
+.law-card i{font-style:normal;font-family:Consolas,monospace;font-size:10.5px;color:var(--acc,var(--cyan));font-weight:700}
+.law-card h4{font-size:13px;margin:3px 0 7px;color:var(--muted);font-weight:600;font-family:"Segoe UI",sans-serif}
+.law-card .fm{margin:0;font-size:13.5px;padding:8px 9px}
+.law-card.danger{border-color:var(--red-b);background:var(--red-t)}
+.verify-out{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:15px}
+.verify-side{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.verify-side .expr{font-family:Consolas,monospace;font-size:15px;color:var(--muted);word-break:break-all}
+.verify-side .val{font-family:Consolas,monospace;font-size:26px;font-weight:700;color:var(--ink);margin-top:4px}
+.eq-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green-t);border:2px solid var(--green-b);color:var(--green);font-size:21px;font-weight:800}
+.ineq-line{font-family:Consolas,monospace;font-size:21px;text-align:center;padding:9px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);margin-top:10px}
+.ineq-sign{display:inline-block;min-width:34px;font-weight:800;color:var(--cyan)}
+.ineq-sign.flip{color:var(--red)}
+.ineq-sign.zero{color:var(--amber)}
+.pop{animation:pop .4s var(--ease)}
+@keyframes pop{40%{transform:scale(1.45)}}
+.ineq-note{text-align:center;font-size:13.5px;margin-top:10px;font-weight:600}
+/* квадрат суммы */
+#areaSvg{width:100%;max-width:380px;display:block;margin:0 auto}
+#areaSvg text{font-family:Consolas,monospace;fill:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* матрёшка множеств */
+.sets-box{border:2px solid var(--amber-b);background:var(--amber-t);border-radius:18px;padding:12px;cursor:pointer;transition:.2s}
+.sets-box:hover{box-shadow:0 0 0 3px var(--amber-t)}
+.sets-box.active{box-shadow:0 0 0 3px var(--acc-b)}
+.sb-label{display:flex;align-items:baseline;gap:9px;font-weight:800;font-size:15px;padding:2px 6px 9px}
+.sb-label small{font-weight:600;font-size:12px;color:var(--muted)}
+.sb-flex{display:flex;gap:12px;align-items:stretch}
+.sb-q{flex:1.6;border-color:var(--violet-b);background:var(--violet-t)}
+.sb-z{border-color:var(--blue-b);background:var(--blue-t)}
+.sb-n{border-color:var(--green-b);background:var(--green-t)}
+.sb-i{flex:1;border-color:var(--magenta-b);background:var(--magenta-t);display:flex;flex-direction:column}
+.sb-chips{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 6px}
+.exchip{padding:4px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--bg1);font-family:Consolas,monospace;font-size:13px;cursor:pointer;transition:.15s;color:var(--ink)}
+.exchip:hover{transform:translateY(-2px);border-color:var(--acc-b)}
+#setInfo{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted);min-height:74px}
+#setInfo h4{color:var(--ink);font-size:15.5px;margin-bottom:4px}
+/* классификатор */
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-chip{display:flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;transition:.2s;flex-wrap:wrap}
+.cl-chip .t{font-family:Consolas,monospace;font-size:16.5px;font-weight:700;min-width:58px}
+.cl-chip .opts{display:flex;gap:5px;margin-left:auto}
+.cl-chip .opts button{width:33px;height:31px;border-radius:8px;border:1px solid var(--line2);background:var(--bg1);font-weight:800;font-size:13px;cursor:pointer;transition:.15s;color:var(--muted)}
+.cl-chip .opts button:hover{border-color:var(--blue-b);color:var(--ink)}
+.cl-chip .opts button.bad{background:var(--red-t);border-color:var(--red-b);color:var(--red)}
+.cl-chip.done{border-color:var(--green-b);background:var(--green-t)}
+.cl-chip.done .opts{display:none}
+.cl-chip .why{width:100%;font-size:12px;color:var(--green);font-weight:600}
+.cl-score{font-size:13.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:12px}
+.cl-score b{color:var(--green);font-size:16px}
+/* промежутки */
+#ivSvg{width:100%;display:block;touch-action:none}
+#ivSvg text{font-family:Consolas,monospace;fill:var(--muted)}
+.iv-handle{cursor:ew-resize}
+.iv-outs{display:grid;grid-template-columns:1.2fr 1.4fr .7fr;gap:12px;margin-top:14px}
+.iv-out{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;text-align:center}
+.iv-out small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.iv-out b{font-family:Consolas,monospace;font-size:18.5px;color:var(--acc,var(--amber))}
+.iv-ctrls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+/* погрешности */
+.err-tabs{margin-bottom:16px}
+.scale{position:relative;height:96px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin-top:15px;overflow:hidden}
+.sc-axis{position:absolute;left:4%;right:4%;top:56px;height:2px;background:var(--line2)}
+.sc-band{position:absolute;top:46px;height:22px;background:var(--acc-t);border:1px solid var(--acc-b);border-radius:6px}
+.sc-mark{position:absolute;top:40px;width:2px;height:34px;background:var(--mc,var(--blue))}
+.sc-mark::after{content:"";position:absolute;left:-5px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--mc,var(--blue));box-shadow:0 0 10px var(--mc)}
+.sc-lab{position:absolute;top:12px;transform:translateX(-50%);font-family:Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--mc,var(--blue));white-space:nowrap}
+.sc-lab.bot{top:auto;bottom:6px}
+.sc-dist{position:absolute;top:80px;transform:translateX(-50%);font-size:11.5px;color:var(--muted);font-family:Consolas,monospace;white-space:nowrap}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+.kv small{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.kv b{font-family:Consolas,monospace;font-size:16.5px;color:var(--ink);word-break:break-all}
+.kv b span{color:var(--muted);font-size:13px;font-weight:400}
+/* цифры */
+.digit-row{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end;margin-top:15px}
+.digit{display:flex;flex-direction:column;align-items:center;gap:5px}
+.digit .dch{display:grid;place-items:center;width:46px;height:56px;border-radius:11px;font-family:Consolas,monospace;font-size:27px;font-weight:800;border:2px solid var(--line2);background:var(--bg2);color:var(--faint);transition:.25s}
+.digit small{font-size:10px;color:var(--faint);font-family:Consolas,monospace;white-space:nowrap}
+.digit.ok .dch{background:var(--green-t);border-color:var(--green-b);color:var(--green)}
+.digit.doubt .dch{background:var(--amber-t);border-color:var(--amber-b);color:var(--amber);box-shadow:0 0 14px var(--amber-t)}
+.digit.bad .dch{background:var(--red-t);border-color:var(--red-b);color:var(--red)}
+.digit.ns .dch{opacity:.45}
+.digit.comma .dch{border:0;background:transparent;width:16px}
+.dig-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:13px}
+.dig-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dig-summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.dig-summary .kv{flex:1;min-width:130px}
+/* округление */
+.rnd-digits{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:15px;font-family:Consolas,monospace}
+.rnd-digits .rd{display:grid;place-items:center;width:42px;height:54px;border-radius:10px;font-size:25px;font-weight:800;border:2px solid var(--line2);background:var(--bg2);transition:.2s}
+.rnd-digits .rd.k{background:var(--blue-t);border-color:var(--blue-b);color:var(--ink)}
+.rnd-digits .rd.d{opacity:.55}
+.rnd-digits .rd.d1{opacity:1;background:var(--amber-t);border-color:var(--amber);color:var(--amber);box-shadow:0 0 15px var(--amber-t);transform:scale(1.08)}
+.rnd-digits .rc{font-size:27px;font-weight:800;width:14px;text-align:center}
+.rnd-result{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.rnd-result .arrow{font-size:24px;color:var(--faint)}
+.rnd-result .res{font-family:Consolas,monospace;font-size:37px;font-weight:800;color:var(--green)}
+.rule-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;font-weight:800;font-size:13.5px;background:var(--acc-t);border:1px solid var(--acc-b)}
+.rnd-expl{margin-top:12px;font-size:14.3px;color:var(--muted)}
+.rnd-school{margin-top:11px}
+/* тренажёр */
+.tr-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.tr-cats{display:flex;gap:7px;flex-wrap:wrap}
+.tr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.tr-stat{background:var(--bg1);border:1px solid var(--line);border-radius:14px;padding:13px 16px;text-align:center}
+.tr-stat small{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.tr-stat b{font:700 26px Georgia,serif;color:var(--ink)}
+.tr-stat.hot b{color:var(--amber);text-shadow:0 0 16px var(--amber-b)}
+.tr-task{background:var(--bg1);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px;position:relative;overflow:visible}
+.tr-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tr-q{font-size:18.5px;line-height:1.55;margin-bottom:18px}
+.tr-q .fmi{font-size:1.02em}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg2);font-family:Consolas,monospace;font-size:15.5px;cursor:pointer;transition:.18s;text-align:left;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue-b);transform:translateY(-2px)}
+.opt i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--bg3);font-size:12px;font-weight:800;color:var(--muted);flex:none;font-family:"Segoe UI",sans-serif}
+.opt.correct{border-color:var(--green);background:var(--green-t)}
+.opt.correct i{background:var(--green);color:#04120b}
+.opt.wrong{border-color:var(--red);background:var(--red-t)}
+.opt.wrong i{background:var(--red);color:#fff}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.tr-input-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tr-input-row .inp{max-width:230px;font-size:19px}
+.tr-suffix{font-size:17px;color:var(--muted);font-weight:700}
+.tr-frac{display:inline-flex;flex-direction:column;gap:4px;align-items:center}
+.tr-frac .inp{width:150px;text-align:center;font-size:18px}
+.tr-frac .bar{width:150px;height:2.5px;background:var(--ink);border-radius:2px}
+.fb{display:none;align-items:flex-start;gap:12px;margin-top:18px;padding:14px 17px;border-radius:13px;border:1px solid;font-size:14.8px;position:relative}
+.fb.show{display:flex}
+.fb.ok{background:var(--green-t);border-color:var(--green-b)}
+.fb.ok .ic{color:var(--green)}
+.fb.bad{background:var(--red-t);border-color:var(--red-b)}
+.fb.bad .ic{color:var(--red)}
+.fb b{color:var(--ink)}
+.fb .mono{font-weight:700}
+.tr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tr-box{display:none;margin-top:14px;border-radius:12px;padding:14px 17px;font-size:14.3px;border:1px dashed var(--line2);background:var(--bg2);color:var(--muted)}
+.tr-box.show{display:block}
+.tr-box h5{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc,var(--cyan));margin-bottom:7px}
+.tr-box .steps{margin-top:8px}
+.shake{animation:shake .5s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:5}
+.burst i{position:absolute;left:30px;top:50%;width:8px;height:8px;border-radius:2px;background:var(--c);opacity:0;animation:conf .85s ease-out forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr))}}
+/* квизы и отметки */
+.quiz{background:var(--bg1);border:1px solid var(--acc-b);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--acc),transparent)}
+.quiz h3{font-size:17px;display:flex;gap:10px;align-items:center;margin-bottom:12px;font-family:"Segoe UI",sans-serif}
+.quiz h3 .ic{color:var(--acc)}
+.quiz .q{font-size:15.8px;margin-bottom:14px}
+.quiz-opts{display:flex;gap:9px;flex-wrap:wrap}
+.quiz-opts .opt{padding:10px 16px;font-size:14.5px}
+.quiz-expl{display:none;margin-top:13px;font-size:13.8px;color:var(--muted);background:var(--bg2);border-radius:10px;padding:11px 14px;border:1px dashed var(--line2)}
+.quiz-expl.show{display:block}
+.sfoot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.mark-btn.done{background:var(--green-t);border-color:var(--green-b);color:var(--green)}
+/* конспект */
+.cheat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:24px}
+.cheat{background:var(--bg1);border:1px solid var(--line);border-radius:14px;padding:15px 17px;transition:.2s}
+.cheat:hover{border-color:var(--cyan-b);transform:translateY(-3px)}
+.cheat h4{font-size:13.5px;color:var(--cyan);margin-bottom:7px;font-family:"Segoe UI",sans-serif}
+.cheat .fm{font-size:13px;margin:0 0 7px;padding:8px 10px}
+.cheat p{font-size:12.3px;color:var(--faint)}
+.print-cta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.print-card{background:var(--bg1);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.print-card .wic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--acc-t);border:1px solid var(--acc-b);color:var(--acc)}
+.print-card h3{font-size:19px}
+.print-card p{font-size:14px;color:var(--muted);flex:1}
+/* футер / fab / тосты */
+footer{border-top:1px solid var(--line);padding:38px 0 46px;margin-top:30px;color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:46px;height:46px;border-radius:14px;border:1px solid var(--blue-b);background:var(--nav-bg);backdrop-filter:blur(10px);color:var(--blue);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+#toasts{position:fixed;left:22px;bottom:22px;z-index:200;display:flex;flex-direction:column;gap:9px}
+.toast{display:flex;gap:10px;align-items:center;background:var(--bg1);border:1px solid var(--line2);border-left:3px solid var(--blue);border-radius:12px;padding:12px 17px;font-size:13.8px;box-shadow:var(--shadow);animation:toastin .35s var(--ease);max-width:340px}
+.toast.ok{border-left-color:var(--green)}.toast.warn{border-left-color:var(--amber)}
+@keyframes toastin{from{opacity:0;transform:translateY(14px)}}
+.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* ============ АДАПТИВ ============ */
+@media(max-width:1150px){
+  #menuBtn{display:grid}
+  #navLinks{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 18px 16px;gap:4px;display:none;max-height:calc(100vh - 64px);overflow-y:auto}
+  #navLinks.open{display:flex}
+  #navLinks a{padding:12px 14px;font-size:15px}
+  #navLinks a.act::after{display:none}
+  #navLinks a.act{background:var(--bg2)}
+  .nav-ctl{margin-left:auto}
+}
+@media(max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:34px}
+  .hero{padding-top:110px}
+  .grid2,.grid2.wide-l,.grid2.wide-r{grid-template-columns:1fr}
+  .sticky-col{position:static}
+  .law-grid{grid-template-columns:1fr 1fr}
+  .cheat-grid{grid-template-columns:1fr 1fr}
+  .tr-stats{grid-template-columns:repeat(2,1fr)}
+  .iv-outs{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section.topic{padding:64px 0 54px}
+  .snum{font-size:52px}
+  .shead{gap:14px}
+  .opt-grid{grid-template-columns:1fr}
+  .cl-grid{grid-template-columns:1fr}
+  .law-grid{grid-template-columns:1fr}
+  .cheat-grid{grid-template-columns:1fr}
+  .print-cta{grid-template-columns:1fr}
+  .kv-grid{grid-template-columns:1fr}
+  .verify-out{grid-template-columns:1fr;justify-items:center}
+  .hero-stats{gap:8px 18px}
+  .sb-flex{flex-direction:column}
+  .tr-task{padding:18px}
+  .digit .dch{width:38px;height:48px;font-size:22px}
+  .rnd-digits .rd{width:34px;height:46px;font-size:20px}
+  #toasts{left:12px;right:12px}
+  .toast{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+/* ============ ПЕЧАТЬ ============ */
+#print-doc{display:none}
+@media print{
+  #app,#toTop,#toasts{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  #print-doc{display:block;font:11pt/1.5 Georgia,"Times New Roman",serif;color:#000}
+  #print-doc h1{font-size:17pt;margin:0 0 4pt}
+  #print-doc h2{font-size:13pt;margin:14pt 0 5pt;border-bottom:1.2pt solid #000;padding-bottom:2pt}
+  #print-doc h3{font-size:11.5pt;margin:9pt 0 3pt}
+  #print-doc p{margin:3pt 0}
+  #print-doc .p-sub{font-size:10pt;color:#333;margin-bottom:8pt}
+  #print-doc .p-fm{font-family:Consolas,monospace;font-size:10pt;background:#f2f2f2;border:.6pt solid #bbb;border-radius:4pt;padding:4pt 8pt;margin:4pt 0}
+  #print-doc ul,#print-doc ol{margin:3pt 0 6pt 18pt}
+  #print-doc li{margin:2.5pt 0}
+  #print-doc table{border-collapse:collapse;width:100%;font-size:10pt;margin:5pt 0}
+  #print-doc th,#print-doc td{border:.6pt solid #888;padding:3.5pt 6pt;text-align:left}
+  #print-doc .pb{page-break-before:always}
+  #print-doc .p-note{font-size:9.5pt;color:#444;border-left:2.5pt solid #888;padding-left:8pt;margin:6pt 0}
+  #print-doc .p-ans li{margin:4pt 0}
+  @page{margin:16mm 15mm}
+}
+</style>
+</head>
+<body>
+<!-- SVG-иконки -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.8.6-1.5 1.3-1.5 2.1h-4c0-.8-.7-1.5-1.5-2.1A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5v.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3-3 4.5-3 8a3.5 3.5 0 0 0 7 0c0-1.5-.7-2.6-1.5-3.5-.4 1-1 1.6-1.8 2C13.5 7 14 5 12 3z"/><path d="M12 21a6.5 6.5 0 0 1-6.5-6.5C5.5 9 9 7.5 10 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-slider" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+
+<div id="app">
+<!-- ================= НАВИГАЦИЯ ================= -->
+<nav id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><b>ℝ</b><span>Раздел 1<small>числа · точность</small></span></a>
+    <div id="navLinks">
+      <a href="#s1"><i>01</i>Числа<span class="ndot"></span></a>
+      <a href="#s2"><i>02</i>Дроби<span class="ndot"></span></a>
+      <a href="#s3"><i>03</i>Законы<span class="ndot"></span></a>
+      <a href="#s4"><i>04</i>ℝ и промежутки<span class="ndot"></span></a>
+      <a href="#s5"><i>05</i>Погрешности<span class="ndot"></span></a>
+      <a href="#s6"><i>06</i>Цифры<span class="ndot"></span></a>
+      <a href="#s7"><i>07</i>Округление<span class="ndot"></span></a>
+      <a href="#s8" class="hot"><i>08</i>Тренажёр</a>
+      <a href="#s9"><i>09</i>Конспект</a>
+    </div>
+    <div class="nav-ctl">
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="Звук включён" title="Звук: вкл/выкл"><svg class="ic"><use href="#i-sound"/></svg></button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Переключить тему" title="Тема: ночная тетрадь / миллиметровка"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button class="iconbtn" id="printBtn" type="button" aria-label="Печать конспекта" title="Печать конспекта и заданий (PDF)"><svg class="ic"><use href="#i-print"/></svg></button>
+      <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div id="scrollProgress"></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="symbols" id="symbols"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker rv"><svg class="ic"><use href="#i-book"/></svg>Интерактивный конспект · возвращение к математике</span>
+      <h1 class="rv" style="--d:.08s"><em>Действительные числа</em> и приближённые вычисления</h1>
+      <p class="lede rv" style="--d:.16s">Девять тем из учебного раздела — от счёта камушков до строгих правил округления — с живыми числовыми прямыми, конвертерами дробей, калькуляторами погрешностей и бесконечным тренажёром. Объясняем так, будто вы открыли учебник впервые за много лет.</p>
+      <div class="cta-row rv" style="--d:.24s">
+        <a class="btn pri" href="#s1"><svg class="ic"><use href="#i-play"/></svg>Начать с азов</a>
+        <a class="btn soft t-blue" href="#s8"><svg class="ic"><use href="#i-target"/></svg>Сразу в тренажёр</a>
+        <a class="btn ghost" href="#s9"><svg class="ic"><use href="#i-print"/></svg>Конспект для печати</a>
+      </div>
+      <div class="hero-stats rv" style="--d:.32s">
+        <div><b>9</b>разделов</div>
+        <div><b>14</b>интерактивных модулей</div>
+        <div><b>10</b>типов задач</div>
+        <div><b><span>∞</span></b>вариантов заданий</div>
+      </div>
+    </div>
+    <aside class="progress-card rv" style="--d:.2s">
+      <div class="pc-top">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 84 84">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset=".5" stop-color="#39c6ff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs>
+            <circle class="ring-bg" cx="42" cy="42" r="34"/>
+            <circle id="ringFg" cx="42" cy="42" r="34" transform="rotate(-90 42 42)"/>
+          </svg>
+          <div id="ringPct">0%</div>
+        </div>
+        <div><h3>Ваш маршрут</h3><p>Отмечайте темы изученными или отвечайте на мини-вопрос в конце каждой — прогресс сохранится в этом браузере.</p></div>
+      </div>
+      <div id="progressList"></div>
+      <div class="pc-foot"><span id="heroTrainerStat">Тренажёр: решено <b>0</b> задач</span><span>офлайн · без установки</span></div>
+    </aside>
+  </div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+</header>
+
+<main>
+<!-- ================= 01 ЧИСЛА ================= -->
+<section class="topic t-blue" id="s1" data-topic="s1">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">01</div><div>
+      <span class="kick">§ 1.1–1.2 · ℕ и ℤ</span>
+      <h2>Натуральные и целые числа</h2>
+      <p class="lede">Всё начинается с умения считать. Прибавляем камушки по одному — получаем натуральные числа. Но чтобы вычитание работало всегда, числовую прямую приходится продлить влево от нуля.</p>
+    </div></div>
+    <div class="grid2 wide-r">
+      <div class="sticky-col">
+        <div class="card rv"><span class="tag">Определение</span>
+          <h3>Натуральные числа ℕ</h3>
+          <p><b>Натуральные числа</b> — числа, которые используются для счёта предметов или обозначения номера предмета в ряду:</p>
+          <div class="fm">ℕ = { 1, 2, 3, 4, 5, … }</div>
+          <p>При сложении и умножении натуральных чисел снова получается натуральное число. Обратите внимание: <b>нуль в нашем курсе к натуральным не относится</b> — счёт начинается с единицы.</p>
+        </div>
+        <div class="card rv" style="--d:.08s"><span class="tag">Расширение</span>
+          <h3>Целые числа ℤ</h3>
+          <p>Чтобы вычитание было выполнимо всегда, каждому натуральному числу сопоставляем <b>противоположное</b>: точке 5 на координатной прямой отвечает симметричная точка −5 («минус пять»). Координата начала отсчёта O — число <b>0</b>.</p>
+          <div class="fm">ℤ = { …, −3, −2, −1, 0, 1, 2, 3, … }</div>
+          <p>ℤ = целые отрицательные + нуль + целые положительные (натуральные). Числа 5 и −5 называются противоположными: их сумма равна нулю.</p>
+        </div>
+        <div class="co info rv" style="--d:.14s"><svg class="ic"><use href="#i-info"/></svg><div><b>Зачем это нужно.</b> Температура −5°, долг в 300 рублей, этаж −1 в паркинге — везде живут целые числа. Натуральными можно считать предметы, целыми — измерять изменения в обе стороны.</div></div>
+      </div>
+      <div class="stack">
+        <div class="widget rv" id="nl">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-slider"/></svg></span><div><h3>Живая числовая прямая</h3><p>Перетаскивайте мышью или пальцем, крутите колесо для масштаба, кликайте по точкам</p></div></div>
+          <div class="wbody">
+            <div class="nl-toolbar">
+              <button class="chip on" type="button" data-layer="nat" style="--sc:var(--green)"><span class="sw"></span>ℕ</button>
+              <button class="chip on" type="button" data-layer="int" style="--sc:var(--blue)"><span class="sw"></span>ℤ</button>
+              <button class="chip" type="button" data-layer="rat" style="--sc:var(--violet)"><span class="sw"></span>ℚ</button>
+              <button class="chip" type="button" data-layer="irr" style="--sc:var(--magenta)"><span class="sw"></span>I</button>
+              <button class="chip" type="button" id="nlOpp">↔ противоположные</button>
+              <span class="sp"></span>
+              <button class="iconbtn" type="button" id="nlZoomOut" aria-label="Отдалить">−</button>
+              <button class="iconbtn" type="button" id="nlZoomIn" aria-label="Приблизить">+</button>
+            </div>
+            <div class="nl-wrap"><canvas id="nlCanvas"></canvas></div>
+            <div class="preset-row">
+              <button class="chip" type="button" data-jump="home">Обзор</button>
+              <button class="chip" type="button" data-jump="pi">К числу π</button>
+              <button class="chip" type="button" data-jump="sqrt2">К √2</button>
+              <button class="chip" type="button" data-jump="twothirds">К 2/3 = 0,(6)</button>
+              <button class="chip" type="button" data-jump="neg5">К −5</button>
+            </div>
+            <div class="nl-info" id="nlInfo"><h4>Кликните по любой точке</h4>Зелёные кольца — натуральные числа, синие точки — целые. Включите слои ℚ и I — с ними подробно познакомимся в § 1.3 и § 1.5. Кнопка «↔ противоположные» покажет зеркального двойника выбранного числа.</div>
+          </div>
+          <div class="wfoot">Каждому натуральному числу соответствует противоположное целое — прямая симметрична относительно нуля.</div>
+        </div>
+        <div class="quiz rv" data-quiz="s1"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s1"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s2">Дальше: дроби и периоды <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 02 ДРОБИ ================= -->
+<section class="topic t-violet" id="s2" data-topic="s2">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">02</div><div>
+      <span class="kick">§ 1.3 · ℚ</span>
+      <h2>Рациональные числа и дроби</h2>
+      <p class="lede">Деление не всегда выполнимо в целых числах: 7 : 2 — не целое. Вводим дроби — и получаем множество ℚ, в котором делить можно всё на всё (кроме нуля). Самое интересное начинается при переводе дробей в десятичные: появляются периоды.</p>
+    </div></div>
+    <div class="grid2 wide-l">
+      <div class="sticky-col">
+        <div class="card rv"><span class="tag">Определение</span>
+          <h3>Обыкновенная дробь</h3>
+          <p>Дробь <span class="fmi">m/n</span>, где <b>m — любое целое</b> (числитель), <b>n — натуральное</b> (знаменатель). Любое целое число — тоже дробь: m = m/1.</p>
+          <div class="fm"><span class="frac"><span>a</span><span>b</span></span> = <span class="frac"><span>c</span><span>d</span></span> &nbsp;⇔&nbsp; a·d = b·c</div>
+          <p><b>Рациональные числа ℚ</b> — все целые и дробные числа, положительные, отрицательные и нуль: всё, что представимо в виде m/n.</p>
+        </div>
+        <div class="card rv" style="--d:.07s"><span class="tag">Правило</span>
+          <h3>Конечная или периодическая?</h3>
+          <p>Сократите дробь. Если знаменатель содержит только множители <b>2 и 5</b> — десятичная запись <b>конечная</b> (7/10 = 0,7; 197/100 = 1,97). Если есть другие простые множители — запись <b>бесконечная периодическая</b>: 11/21 = 0,(523809), 17/63 = 0,(269841).</p>
+          <ul>
+            <li><b>Чистый период</b> начинается сразу после запятой: 3,(15).</li>
+            <li><b>Смешанный</b> — после нескольких цифр: 0,25(13).</li>
+            <li>Любое рациональное число — конечная или периодическая дробь. Например, 0,27 = 0,27(0).</li>
+          </ul>
+        </div>
+        <div class="card rv" style="--d:.12s"><span class="tag">Обратный перевод</span>
+          <h3>Период → обыкновенная дробь</h3>
+          <p><b>Чистый период:</b> период — в числитель, в знаменателе столько девяток, сколько цифр в периоде.</p>
+          <div class="fm">0,(6) = <span class="frac"><span>6</span><span>9</span></span> = <span class="frac"><span>2</span><span>3</span></span>&nbsp;&nbsp;&nbsp;0,(057) = <span class="frac"><span>57</span><span>999</span></span> = <span class="frac"><span>19</span><span>333</span></span></div>
+          <p><b>Смешанный период:</b> из числа до второго периода вычитаем число до первого периода — это числитель; знаменатель — девятки по числу цифр периода и нули по числу цифр до периода.</p>
+          <div class="fm">0,5(3) = <span class="frac"><span>53−5</span><span>90</span></span> = <span class="frac"><span>48</span><span>90</span></span> = <span class="frac"><span>8</span><span>15</span></span></div>
+        </div>
+        <div class="co warn rv" style="--d:.16s"><svg class="ic"><use href="#i-warn"/></svg><div><b>Исключение — период 9.</b> Дроби с периодом 9 равны конечным: 0,6(9) = (69−6)/90 = 63/90 = <b>0,7</b>. Проверьте это в конвертере ниже!</div></div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-refresh"/></svg></span><div><h3>Дробь → десятичная запись</h3><p>Деление столбиком с поиском периода — как на бумаге, только мгновенно</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div><label class="lbl" for="f2dM">Числитель m (целое)</label><input class="inp" id="f2dM" value="11" inputmode="numeric" autocomplete="off"></div>
+              <div><label class="lbl" for="f2dN">Знаменатель n (1…9999)</label><input class="inp" id="f2dN" value="21" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <div class="exp-box" id="f2dOut"></div>
+            <div id="f2dKind"></div>
+            <div class="steps" id="f2dWhy"></div>
+            <div class="preset-row" id="f2dPresets"></div>
+            <div class="err-msg" id="f2dErr"></div>
+          </div>
+          <div class="wfoot">Период подсвечен. Длина периода может достигать n−1 цифры — например, у 1/97 она равна 96.</div>
+        </div>
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-refresh"/></svg></span><div><h3>Десятичная → обыкновенная</h3><p>Введите запись с периодом в скобках: 0,25(13) или 3,(15)</p></div></div>
+          <div class="wbody">
+            <label class="lbl" for="d2fIn">Десятичная запись</label>
+            <input class="inp" id="d2fIn" value="0,3(45)" autocomplete="off" spellcheck="false">
+            <div style="margin-top:13px"><span class="out-big" id="d2fOut"></span> <span class="out-mid" id="d2fMixed" style="color:var(--muted)"></span></div>
+            <div class="steps" id="d2fSteps"></div>
+            <div class="preset-row" id="d2fPresets"></div>
+            <div class="err-msg" id="d2fErr"></div>
+          </div>
+          <div class="wfoot">Шаги в точности по правилу из учебника: вычитание «до второго периода минус до первого», девятки и нули.</div>
+        </div>
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-check"/></svg></span><div><h3>Проверка равенства дробей</h3><p>Крест-накрест: a·d против b·c</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div><label class="lbl">a</label><input class="inp" id="eqA" value="3" inputmode="numeric"></div>
+              <div><label class="lbl">b ≠ 0</label><input class="inp" id="eqB" value="7" inputmode="numeric"></div>
+              <div><label class="lbl">c</label><input class="inp" id="eqC" value="9" inputmode="numeric"></div>
+              <div><label class="lbl">d ≠ 0</label><input class="inp" id="eqD" value="21" inputmode="numeric"></div>
+            </div>
+            <div class="steps" id="eqOut"></div>
+          </div>
+        </div>
+        <div class="quiz rv" data-quiz="s2"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s2"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s3">Дальше: законы действий <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 03 ЗАКОНЫ ================= -->
+<section class="topic t-cyan" id="s3" data-topic="s3">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">03</div><div>
+      <span class="kick">§ 1.4 · алгебра действий</span>
+      <h2>Основные законы действий</h2>
+      <p class="lede">Переместительный, сочетательный, распределительный — эти законы мы используем интуитивно с начальной школы. Здесь они собраны в одну таблицу, и каждый можно «пощупать»: подставьте свои числа и убедитесь, что обе части равны.</p>
+    </div></div>
+    <div class="law-grid rv" id="lawGrid"></div>
+    <div class="grid2" style="margin-top:26px">
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-check"/></svg></span><div><h3>Проверь закон на своих числах</h3><p>Меняйте a, b, c — равенство не нарушится никогда</p></div></div>
+          <div class="wbody">
+            <label class="lbl">Закон</label>
+            <select class="inp" id="lawSel"></select>
+            <div class="wrow" style="margin-top:13px">
+              <div><label class="lbl">a</label><span class="stp" id="stA"></span></div>
+              <div><label class="lbl">b</label><span class="stp" id="stB"></span></div>
+              <div><label class="lbl">c</label><span class="stp" id="stC"></span></div>
+            </div>
+            <div class="fm" id="lawFormula" style="margin-top:14px"></div>
+            <div class="verify-out">
+              <div class="verify-side"><div class="expr" id="lawL"></div><div class="val" id="lawLV"></div></div>
+              <div class="eq-badge">=</div>
+              <div class="verify-side"><div class="expr" id="lawR"></div><div class="val" id="lawRV"></div></div>
+            </div>
+          </div>
+          <div class="wfoot">Отрицательные числа в выражениях берутся в скобки — как положено.</div>
+        </div>
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-warn"/></svg></span><div><h3>Лаборатория неравенств</h3><p>Что происходит со знаком при умножении на c?</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div><label class="lbl">a</label><span class="stp" id="stIA"></span></div>
+              <div><label class="lbl">b</label><span class="stp" id="stIB"></span></div>
+              <div style="flex:2"><label class="lbl">Множитель c = <b id="icVal" class="mono">2</b></label><input type="range" id="icRange" min="-5" max="5" step="1" value="2"></div>
+            </div>
+            <div class="ineq-line" id="ineq1"></div>
+            <div style="text-align:center;color:var(--faint);font-size:13px;margin-top:6px">↓ умножаем обе части на c ↓</div>
+            <div class="ineq-line" id="ineq2"></div>
+            <div class="ineq-note" id="ineqNote"></div>
+          </div>
+          <div class="wfoot">Правило 12: при c &gt; 0 знак сохраняется, при c &lt; 0 — переворачивается. Проведите ползунок через ноль и поймайте этот момент.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-grid"/></svg></span><div><h3>Квадрат суммы — геометрически</h3><p>(a+b)² — это площадь квадрата со стороной a+b</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div><label class="lbl">a = <b id="areaAV" class="mono">3</b></label><input type="range" id="areaA" min="1" max="9" step="1" value="3"></div>
+              <div><label class="lbl">b = <b id="areaBV" class="mono">2</b></label><input type="range" id="areaB" min="1" max="9" step="1" value="2"></div>
+            </div>
+            <svg id="areaSvg" viewBox="0 0 380 380" aria-label="Площадь квадрата суммы"></svg>
+            <div class="legend">
+              <span><i style="background:var(--blue)"></i>a²</span>
+              <span><i style="background:var(--violet)"></i>ab (дважды)</span>
+              <span><i style="background:var(--amber)"></i>b²</span>
+            </div>
+            <div class="fm wrap-ok" id="areaFormula"></div>
+          </div>
+          <div class="wfoot">Формула сокращённого умножения — не магия, а подсчёт кусочков площади.</div>
+        </div>
+        <div class="card rv"><span class="tag">ФСУ · полный набор</span>
+          <h3>Формулы сокращённого умножения</h3>
+          <div class="fm">(a ± b)² = a² ± 2ab + b²</div>
+          <div class="fm">a² − b² = (a − b)(a + b)</div>
+          <div class="fm">a³ ± b³ = (a ± b)(a² ∓ ab + b²)</div>
+          <div class="fm">(a ± b)³ = a³ ± 3a²b + 3ab² ± b³</div>
+          <div class="fm">(a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc</div>
+          <p style="margin-top:10px">Тренажёр (§ 08) научит применять их для устного счёта: 102² = (100+2)² = 10000 + 400 + 4 = 10404.</p>
+        </div>
+        <div class="quiz rv" data-quiz="s3"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s3"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s4">Дальше: иррациональные числа <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 04 ℝ ================= -->
+<section class="topic t-amber" id="s4" data-topic="s4">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">04</div><div>
+      <span class="kick">§ 1.5–1.6 · I и ℝ</span>
+      <h2>Иррациональные и действительные числа. Промежутки</h2>
+      <p class="lede">Не всякая бесконечная дробь периодична. π, e, √2 — бесконечные непериодические: их нельзя записать как m/n. Вместе с рациональными они образуют действительные числа ℝ — сплошную числовую прямую без «дырок».</p>
+    </div></div>
+    <div class="grid2">
+      <div class="stack">
+        <div class="card rv"><span class="tag">Определение</span>
+          <h3>Иррациональные числа I</h3>
+          <p>Числа, которые <b>не представимы в виде m/n</b>, — иррациональные. Это все бесконечные <b>непериодические</b> десятичные дроби:</p>
+          <div class="fm">π = 3,141592…&nbsp;&nbsp; e = 2,718281…&nbsp;&nbsp; √2 = 1,414213…</div>
+          <p><b>Действительные числа:</b> ℝ = ℚ ∪ I. Действительное число — любая конечная или бесконечная десятичная дробь. ℝ обладает всеми свойствами из § 1.4 и изображается числовой прямой: каждое число — точка, каждая точка — число.</p>
+        </div>
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-grid"/></svg></span><div><h3>Матрёшка множеств</h3><p>Кликайте по областям и примерам: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</p></div></div>
+          <div class="wbody">
+            <div class="sets-box" data-set="r" id="setsRoot">
+              <div class="sb-label">ℝ <small>действительные — вся прямая</small></div>
+              <div class="sb-flex">
+                <div class="sets-box sb-q" data-set="q">
+                  <div class="sb-label">ℚ <small>рациональные m/n</small></div>
+                  <div class="sets-box sb-z" data-set="z">
+                    <div class="sb-label">ℤ <small>целые</small></div>
+                    <div class="sets-box sb-n" data-set="n">
+                      <div class="sb-label">ℕ <small>натуральные</small></div>
+                      <div class="sb-chips"><button class="exchip" type="button" data-ex="1">1</button><button class="exchip" type="button" data-ex="2">2</button><button class="exchip" type="button" data-ex="7">7</button><button class="exchip" type="button" data-ex="100">100</button><span class="exchip" style="cursor:default">…</span></div>
+                    </div>
+                    <div class="sb-chips"><button class="exchip" type="button" data-ex="0">0</button><button class="exchip" type="button" data-ex="-1">−1</button><button class="exchip" type="button" data-ex="-5">−5</button><button class="exchip" type="button" data-ex="-12">−12</button></div>
+                  </div>
+                  <div class="sb-chips"><button class="exchip" type="button" data-ex="1/2">1/2</button><button class="exchip" type="button" data-ex="-3/4">−3/4</button><button class="exchip" type="button" data-ex="0,(3)">0,(3)</button><button class="exchip" type="button" data-ex="2,5">2,5</button><button class="exchip" type="button" data-ex="22/7">22/7</button></div>
+                </div>
+                <div class="sets-box sb-i" data-set="i">
+                  <div class="sb-label">I <small>иррациональные</small></div>
+                  <div class="sb-chips" style="flex-direction:column;align-items:flex-start"><button class="exchip" type="button" data-ex="π">π</button><button class="exchip" type="button" data-ex="e">e</button><button class="exchip" type="button" data-ex="√2">√2</button><button class="exchip" type="button" data-ex="0,101001…">0,101001…</button></div>
+                </div>
+              </div>
+            </div>
+            <div id="setInfo"><h4>Выберите множество или число</h4>Каждое следующее множество «вкладывает» в себя предыдущее. Иррациональные числа живут в ℝ, но вне ℚ.</div>
+          </div>
+        </div>
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-target"/></svg></span><div><h3>Куда положить число?</h3><p>Для каждого числа выберите наименьшее множество, которому оно принадлежит</p></div></div>
+          <div class="wbody">
+            <div class="cl-grid" id="classify"></div>
+            <div class="cl-score">Разложено: <b id="classifyScore">0 / 8</b><button class="btn ghost sm" type="button" id="classifyReset"><svg class="ic"><use href="#i-refresh"/></svg>Заново</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-slider"/></svg></span><div><h3>Конструктор промежутков</h3><p>Тяните точки по прямой, меняйте включение концов и режим</p></div></div>
+          <div class="wbody">
+            <div class="seg" style="margin-bottom:14px" id="ivModes">
+              <button type="button" data-ivmode="seg" class="on">Отрезок / интервал</button>
+              <button type="button" data-ivmode="ray">Луч</button>
+              <button type="button" data-ivmode="delta">δ-окрестность</button>
+            </div>
+            <svg id="ivSvg" viewBox="0 0 800 210" aria-label="Промежутки на числовой прямой"></svg>
+            <div class="iv-ctrls" id="ivCtrlSeg">
+              <button class="chip on" type="button" id="ivIncA">[ левый конец включён</button>
+              <button class="chip" type="button" id="ivIncB">правый конец исключён )</button>
+            </div>
+            <div class="iv-ctrls" id="ivCtrlRay" style="display:none">
+              <button class="chip on" type="button" id="ivDir">Направление: вправо → +∞</button>
+              <button class="chip on" type="button" id="ivIncR">[ конец включён</button>
+            </div>
+            <div class="iv-ctrls" id="ivCtrlDelta" style="display:none">
+              <div style="flex:1;min-width:200px"><label class="lbl">Радиус δ = <b id="ivDeltaVal" class="mono">1,5</b></label><input type="range" id="ivDelta" min="0.5" max="4" step="0.5" value="1.5"></div>
+            </div>
+            <div class="iv-outs">
+              <div class="iv-out"><small>Запись</small><b id="ivNotation"></b></div>
+              <div class="iv-out"><small>Неравенство</small><b id="ivIneq"></b></div>
+              <div class="iv-out"><small>Длина</small><b id="ivLen"></b></div>
+            </div>
+          </div>
+          <div class="wfoot">Закрашенная точка — конец включён (квадратная скобка), выколотая — исключён (круглая). Длина отрезка [a; b] равна b − a. δ-окрестность точки a — интервал (a−δ; a+δ).</div>
+        </div>
+        <div class="card rv"><span class="tag">Справка</span>
+          <h3>Все виды промежутков</h3>
+          <table class="tbl" style="width:100%;border-collapse:collapse;font-size:14px">
+            <tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">[a; b]</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">a ≤ x ≤ b</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)">отрезок</td></tr>
+            <tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">(a; b)</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">a &lt; x &lt; b</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)">интервал</td></tr>
+            <tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">(a; b] , [a; b)</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">a &lt; x ≤ b , a ≤ x &lt; b</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)">полуоткрытые</td></tr>
+            <tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">[a; +∞) , (a; +∞)</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">x ≥ a , x &gt; a</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)">лучи вправо</td></tr>
+            <tr><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">(−∞; a] , (−∞; a)</td><td style="padding:6px 4px;border-bottom:1px solid var(--line)" class="mono">x ≤ a , x &lt; a</td><td style="padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted)">лучи влево</td></tr>
+            <tr><td style="padding:6px 4px" class="mono">(−∞; +∞)</td><td style="padding:6px 4px" class="mono">x ∈ ℝ</td><td style="padding:6px 4px;color:var(--muted)">вся прямая</td></tr>
+          </table>
+        </div>
+        <div class="quiz rv" data-quiz="s4"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s4"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s5">Дальше: погрешности <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 05 ПОГРЕШНОСТИ ================= -->
+<section class="topic t-magenta" id="s5" data-topic="s5">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">05</div><div>
+      <span class="kick">§ 1.7 · точность</span>
+      <h2>Абсолютная и относительная погрешности</h2>
+      <p class="lede">Измерения и вычисления почти всегда приближённые. Важно не само отклонение, а его масштаб: ошибка в 100 мм при измерении километрового моста — ничто, а при измерении провода — катастрофа. Это и есть разница между абсолютной и относительной погрешностью.</p>
+    </div></div>
+    <div class="grid2 wide-l">
+      <div class="sticky-col">
+        <div class="card rv"><span class="tag">Определения</span>
+          <h3>Три формулы, которые надо помнить</h3>
+          <p>Пусть <b>x</b> — точное значение, <b>a</b> — приближённое.</p>
+          <div class="fm">Δx = x − a &nbsp;<span style="color:var(--muted)">(погрешность приближения)</span></div>
+          <div class="fm">|Δx| = |x − a| &nbsp;<span style="color:var(--muted)">(абсолютная)</span></div>
+          <div class="fm">δ = |Δx| / |a| &nbsp;<span style="color:var(--muted)">(относительная)</span></div>
+          <p>Истинное значение = приближённое + погрешность: <b>x = a + Δx</b>. Запись <b>x = a ± h</b> означает a − h ≤ x ≤ a + h.</p>
+        </div>
+        <div class="card rv" style="--d:.07s"><span class="tag">Пример</span>
+          <h3>Какое приближение лучше?</h3>
+          <p>Для x = 2/3 даны три приближения: 0,6; 0,66; 0,67. Считаем абсолютные погрешности:</p>
+          <div class="steps"><span class="row">|2/3 − 0,6| = 1/15 ≈ 0,0667</span><span class="row">|2/3 − 0,66| = 1/150 ≈ 0,0067</span><span class="row">|2/3 − 0,67| = <b>1/300 ≈ 0,0033</b> ← лучшее</span></div>
+        </div>
+        <div class="card rv" style="--d:.12s"><span class="tag">Пример</span>
+          <h3>Что точнее измерено?</h3>
+          <p>Длина провода L = (10,0 ± 0,1) м, диаметр d = (2,5 ± 0,1) мм. Абсолютная погрешность одинакова — 0,1, но относительные:</p>
+          <div class="steps"><span class="row">δ(L) = 0,1/10,0 = <b>1%</b></span><span class="row">δ(d) = 0,1/2,5 = <b>4%</b></span></div>
+          <p>Измерение длины выполнено точнее. Ещё примеры: 197 учащихся → 200: |Δ| = 3, δ = 3/200 = 1,5%. Арбуз 3600 г на весах с гирей 50 г: δ ≤ 50/3600 ≈ 1,4%. Для 1/9 ≈ 0,111: Δx = 1/9000, δ = 1/999 ≈ 0,1%.</p>
+        </div>
+        <div class="co info rv" style="--d:.16s"><svg class="ic"><use href="#i-info"/></svg><div><b>Границы вместо точного значения.</b> Если известно лишь 33 ≤ x ≤ 34, берут a = (33+34)/2 = 33,5 и h = (34−33)/2 = 0,5: x = 33,5 ± 0,5 см. Вкладка «По границам» в калькуляторе делает это автоматически.</div></div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-target"/></svg></span><div><h3>Калькулятор погрешностей</h3><p>Точные дроби (например 1/9) считаются без потери точности</p></div></div>
+          <div class="wbody">
+            <div class="seg err-tabs" id="errTabs">
+              <button type="button" data-errtab="xa" class="on">Точное x и приближённое a</button>
+              <button type="button" data-errtab="bnd">По границам</button>
+            </div>
+            <div id="errTabXA">
+              <div class="wrow">
+                <div><label class="lbl">Точное x (число или дробь)</label><input class="inp" id="errX" value="1/9" autocomplete="off"></div>
+                <div><label class="lbl">Приближённое a</label><input class="inp" id="errA" value="0,111" autocomplete="off"></div>
+              </div>
+              <div class="kv-grid" id="errOut"></div>
+              <div class="scale" id="errScale"></div>
+              <div class="preset-row" id="errPresets"></div>
+            </div>
+            <div id="errTabBND" style="display:none">
+              <div class="wrow">
+                <div><label class="lbl">Нижняя граница L</label><input class="inp" id="bndL" value="33" autocomplete="off"></div>
+                <div><label class="lbl">Верхняя граница U</label><input class="inp" id="bndU" value="34" autocomplete="off"></div>
+              </div>
+              <div class="kv-grid" id="bndOut"></div>
+              <div class="scale" id="bndScale"></div>
+              <div class="preset-row" id="bndPresets"></div>
+            </div>
+            <div class="err-msg" id="errErr"></div>
+          </div>
+          <div class="wfoot">δ показана в виде дроби и процентов. Если a = 0, относительная погрешность не определена.</div>
+        </div>
+        <div class="quiz rv" data-quiz="s5"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s5"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s6">Дальше: верные цифры <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 06 ЦИФРЫ ================= -->
+<section class="topic t-green" id="s6" data-topic="s6">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">06</div><div>
+      <span class="kick">§ 1.8 · качество записи</span>
+      <h2>Верные и значащие цифры</h2>
+      <p class="lede">По записи приближённого числа можно понять, насколько ему доверять. Верные цифры — те, что не «утонут» в погрешности. Значащие — те, что несут информацию о величине, включая нули, выражающие точность.</p>
+    </div></div>
+    <div class="grid2 wide-l">
+      <div class="sticky-col">
+        <div class="card rv"><span class="tag">Определения</span>
+          <h3>Верная цифра: широкий и строгий смысл</h3>
+          <p>Цифра в разряде с единицей 10ᵏ <b>верна в широком смысле</b>, если абсолютная погрешность числа ≤ 10ᵏ, и <b>верна в строгом смысле</b>, если ≤ ½·10ᵏ.</p>
+          <p>Первая неверная цифра называется <b>сомнительной</b>. Приближённое данное записано <b>правильно</b>, если все его цифры верные.</p>
+          <div class="steps"><span class="row">a = 2,91385, Δa = 0,0097 → верны <b>2, 9, 1</b> (широкий смысл)</span><span class="row">X = 6,328, ΔX = 0,0007 → цифра 8 верна: 0,0007 &lt; 0,001</span><span class="row">π ≈ 3,142: |π − 3,142| ≈ 0,0004 &lt; 0,001 → все цифры верны</span></div>
+        </div>
+        <div class="card rv" style="--d:.07s"><span class="tag">Определение</span>
+          <h3>Значащие цифры</h3>
+          <p><b>Значащие</b> — все ненулевые цифры, а также нули, если они стоят между значащими или в конце записи для выражения верных знаков.</p>
+          <div class="steps"><span class="row">0,2409 → <b>4</b> значащие (ведущие нули не считаются)</span><span class="row">24,09 → <b>4</b> значащие</span><span class="row">100,700 → <b>6</b> значащих (все нули — значащие!)</span><span class="row">0,00500 → <b>3</b> значащие: 5, 0, 0</span></div>
+          <p>Правильная запись <b>обязывает</b> выписывать верные нули: b = 109,070 точнее, чем c = 109,07 (Δb = 0,001 против Δc = 0,01). Если ЭВМ показывает 247,064, а верных цифр должно быть восемь, ответ дополняют: <b>247,06400</b>.</p>
+        </div>
+        <div class="co warn rv" style="--d:.12s"><svg class="ic"><use href="#i-warn"/></svg><div><b>Нули в конце целой части</b> (например, в 1300) сами по себе не гарантируют значимость — они могут быть просто заполнителями разрядов после округления. Значащими их делает указание точности. Анализатор ниже считает их незначащими, а нули в конце дробной части — значащими.</div></div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-eye"/></svg></span><div><h3>Анализатор цифр</h3><p>Введите число и его абсолютную погрешность — увидите, каким цифрам можно верить</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div><label class="lbl">Приближённое число a</label><input class="inp" id="digA" value="2,91385" autocomplete="off"></div>
+              <div><label class="lbl">Абсолютная погрешность Δa</label><input class="inp" id="digDelta" value="0,0097" autocomplete="off"></div>
+            </div>
+            <div class="seg" style="margin-top:13px" id="digModes">
+              <button type="button" data-digmode="wide" class="on">Широкий смысл (Δ ≤ 10ᵏ)</button>
+              <button type="button" data-digmode="strict">Строгий смысл (Δ ≤ ½·10ᵏ)</button>
+            </div>
+            <div class="digit-row" id="digTiles"></div>
+            <div class="dig-legend">
+              <span><i style="background:var(--green)"></i>верная</span>
+              <span><i style="background:var(--amber)"></i>сомнительная (первая неверная)</span>
+              <span><i style="background:var(--red)"></i>неверная</span>
+              <span><i style="background:var(--faint)"></i>незначащая</span>
+            </div>
+            <div class="dig-summary" id="digSummary"></div>
+            <div class="preset-row" id="digPresets"></div>
+            <div class="err-msg" id="digErr"></div>
+          </div>
+          <div class="wfoot">Сравнение выполняется точно, в обыкновенных дробях — без ошибок плавающей точки. Погрешность округления: Δокр = |x − x₁|.</div>
+        </div>
+        <div class="quiz rv" data-quiz="s6"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s6"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn ghost sm" href="#s7">Дальше: строгое округление <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 07 ОКРУГЛЕНИЕ ================= -->
+<section class="topic t-red" id="s7" data-topic="s7">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">07</div><div>
+      <span class="kick">§ 1.9 · округление</span>
+      <h2>Округление чисел: строгие правила</h2>
+      <p class="lede">Главная ловушка раздела: строгое округление отличается от школьного. Если отбрасывается ровно 5 без значащих цифр за ней, последняя сохраняемая цифра округляется «к чётному» — так ошибка не накапливается всегда в одну сторону.</p>
+    </div></div>
+    <div class="grid2 wide-l">
+      <div class="sticky-col">
+        <div class="card rv"><span class="tag">Правило 1</span>
+          <h3>Отбрасываем больше пяти</h3>
+          <p>Если первая отбрасываемая цифра <b>больше 5</b> — последняя сохраняемая увеличивается на 1. Если она <b>равна 5, а за ней есть значащие цифры</b> — тоже увеличивается.</p>
+          <div class="steps"><span class="row">74,2<b>8</b> → 74,3 &nbsp;(8 &gt; 5)</span><span class="row">74,2<b>53</b> → 74,3 &nbsp;(5, за ней значащая 3)</span></div>
+        </div>
+        <div class="card rv" style="--d:.06s"><span class="tag">Правило 2</span>
+          <h3>Отбрасываем меньше пяти</h3>
+          <p>Если первая отбрасываемая цифра <b>меньше 5</b> — последняя сохраняемая остаётся без изменения.</p>
+          <div class="steps"><span class="row">74,2<b>4</b> → 74,2</span></div>
+        </div>
+        <div class="card rv" style="--d:.12s"><span class="tag">Правило 3</span>
+          <h3>Ровно пять — к чётному</h3>
+          <p>Если отбрасывается цифра <b>5, а за ней нет (и никогда не было) значащих цифр</b>: сохраняемая цифра <b>чётная — остаётся</b>, <b>нечётная — увеличивается на 1</b>.</p>
+          <div class="steps"><span class="row">74,<b>2</b>5 → 74,2 &nbsp;(2 — чётная)</span><span class="row">74,<b>3</b>5 → 74,4 &nbsp;(3 — нечётная, до чётной 4)</span><span class="row">2,5 → 2 &nbsp;&nbsp; 3,5 → 4 &nbsp;&nbsp; 0,5 → 0</span></div>
+        </div>
+        <div class="co bad rv" style="--d:.16s"><svg class="ic"><use href="#i-warn"/></svg><div><b>Внимание из учебника.</b> Во многих практических задачах используют упрощённое правило «5 всегда вверх». Оно <b>отлично от строгого</b>. В этом курсе и в тренажёре — только строгие правила. Виджет ниже показывает оба результата и подсвечивает разницу.</div></div>
+      </div>
+      <div class="stack">
+        <div class="widget rv">
+          <div class="whead"><span class="wic"><svg class="ic"><use href="#i-slider"/></svg></span><div><h3>Тренажёр округления с разбором</h3><p>Каждая цифра на виду: сохраняемые, отбрасываемые, решающая</p></div></div>
+          <div class="wbody">
+            <div class="wrow">
+              <div style="flex:1.4"><label class="lbl">Число (считаем запись точной)</label><input class="inp" id="rndNum" value="74,25" autocomplete="off"></div>
+              <div><label class="lbl">Округлить до</label>
+                <select class="inp" id="rndPlace">
+                  <option value="3">тысячных (0,001)</option>
+                  <option value="2">сотых (0,01)</option>
+                  <option value="1" selected>десятых (0,1)</option>
+                  <option value="0">единиц</option>
+                  <option value="-1">десятков</option>
+                  <option value="-2">сотен</option>
+                  <option value="-3">тысяч</option>
+                </select></div>
+            </div>
+            <div class="rnd-digits" id="rndDigits"></div>
+            <div class="rnd-result"><span class="out-mid" id="rndBefore" style="color:var(--muted)"></span><span class="arrow">→</span><span class="res" id="rndResult"></span><span class="rule-badge" id="rndRule"></span></div>
+            <div class="rnd-expl" id="rndExpl"></div>
+            <div class="rnd-school" id="rndSchool"></div>
+            <div class="steps" id="rndDelta"></div>
+            <div class="preset-row" id="rndPresets"></div>
+            <div class="err-msg" id="rndErr"></div>
+          </div>
+          <div class="wfoot">Синие цифры сохраняются, тусклые отбрасываются, янтарная — решает судьбу округления. Перенос через разряд (99,95 → 100,0) обрабатывается автоматически.</div>
+        </div>
+        <div class="quiz rv" data-quiz="s7"></div>
+      </div>
+    </div>
+    <div class="sfoot rv"><button class="btn soft mark-btn" type="button" data-mark="s7"><svg class="ic"><use href="#i-check"/></svg><span>Отметить тему изученной</span></button><a class="btn pri sm" href="#s8"><svg class="ic"><use href="#i-target"/></svg>Закрепить всё в тренажёре</a></div>
+  </div>
+</section>
+
+<!-- ================= 08 ТРЕНАЖЁР ================= -->
+<section class="topic t-blue" id="s8" data-topic="s8">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">08</div><div>
+      <span class="kick">практика · бесконечная генерация</span>
+      <h2>Тренажёр: 10 типов задач по всем темам</h2>
+      <p class="lede">Каждая задача генерируется заново: числа, периоды, погрешности, ловушки с периодом 9 и «ровно пяти». Подсказка — до ответа, полный разбор — после. Статистика и рекорд серии сохраняются.</p>
+    </div></div>
+    <div class="tr-controls rv">
+      <div class="tr-cats" id="trCats"></div>
+      <div class="seg" id="trDiff">
+        <button type="button" data-diff="base" class="on">База</button>
+        <button type="button" data-diff="mid">Уверенный</button>
+        <button type="button" data-diff="exam">Экзамен</button>
+      </div>
+      <button class="btn ghost sm" type="button" id="trReset" style="margin-left:auto"><svg class="ic"><use href="#i-refresh"/></svg>Сбросить статистику</button>
+    </div>
+    <div class="tr-stats rv">
+      <div class="tr-stat"><small>Решено</small><b id="stTotal">0</b></div>
+      <div class="tr-stat"><small>Точность</small><b id="stAcc">—</b></div>
+      <div class="tr-stat" id="stStreakCard"><small>Серия 🔥</small><b id="stStreak">0</b></div>
+      <div class="tr-stat"><small>Рекорд серии</small><b id="stBest">0</b></div>
+    </div>
+    <div class="tr-task rv" id="trTask">
+      <div class="tr-badges"><span class="tag" id="trTopic"></span><span class="tag" id="trDiffBadge" style="background:var(--bg3);border-color:var(--line2)"></span></div>
+      <div class="tr-q" id="trQ"></div>
+      <div id="trA"></div>
+      <div class="fb" id="trFb"></div>
+      <div class="tr-box" id="trHint"><h5>Подсказка</h5><div id="trHintBody"></div></div>
+      <div class="tr-box" id="trSol"><h5>Полное решение</h5><div id="trSolBody"></div></div>
+      <div class="tr-actions">
+        <button class="btn pri" type="button" id="trCheck"><svg class="ic"><use href="#i-check"/></svg>Проверить</button>
+        <button class="btn ghost" type="button" id="trHintBtn"><svg class="ic"><use href="#i-bulb"/></svg>Подсказка</button>
+        <button class="btn ghost" type="button" id="trSolBtn" style="display:none"><svg class="ic"><use href="#i-book"/></svg>Показать решение</button>
+        <button class="btn soft" type="button" id="trNext"><svg class="ic"><use href="#i-arrow"/></svg>Новая задача</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 КОНСПЕКТ ================= -->
+<section class="topic t-cyan" id="s9" data-topic="s9">
+  <div class="wrap">
+    <div class="shead rv"><div class="snum">09</div><div>
+      <span class="kick">раздаточный материал</span>
+      <h2>Конспект для печати и задания на бумаге</h2>
+      <p class="lede">Всё содержание раздела — определения, формулы, правила с примерами — плюс 14 заданий для самостоятельной работы и ответы к ним. Печатайте или сохраняйте в PDF: макет уже свёрстан под бумагу A4.</p>
+    </div></div>
+    <div class="print-cta rv">
+      <div class="print-card">
+        <span class="wic"><svg class="ic"><use href="#i-print"/></svg></span>
+        <h3>Конспект + 14 заданий + ответы</h3>
+        <p>Полный раздаточный материал: 7 тем теории на 2 страницах, задания на 2 страницах, ответы отдельной страницей. В диалоге печати выберите «Сохранить как PDF», чтобы получить файл.</p>
+        <button class="btn pri" type="button" id="printBtn2"><svg class="ic"><use href="#i-print"/></svg>Печать / Сохранить PDF</button>
+      </div>
+      <div class="print-card">
+        <span class="wic"><svg class="ic"><use href="#i-dl"/></svg></span>
+        <h3>Задания текстовым файлом</h3>
+        <p>Те же 14 заданий с ответами в простом .txt — удобно распечатать, отправить в мессенджер или открыть на любом устройстве без браузера.</p>
+        <button class="btn soft" type="button" id="txtBtn"><svg class="ic"><use href="#i-dl"/></svg>Скачать задания (.txt)</button>
+      </div>
+    </div>
+    <h3 class="serif rv" style="font-size:23px;margin-top:36px">Шпаргалка: всё важное на одном экране</h3>
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b class="serif" style="color:var(--blue);font-size:17px">ℝ</b> · Раздел 1 «Действительные числа. Приближённые вычисления» — интерактивный конспект-тренажёр.</span>
+    <span>Работает офлайн · прогресс хранится локально · <a href="#top">наверх ↑</a></span>
+  </div>
+</footer>
+</div><!-- /app -->
+
+<button id="toTop" type="button" aria-label="Наверх"><svg class="ic"><use href="#i-up"/></svg></button>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<!-- ================= ПЕЧАТНЫЙ ДОКУМЕНТ ================= -->
+<div id="print-doc">
+  <h1>Раздел 1. Действительные числа. Приближённые вычисления</h1>
+  <p class="p-sub">Конспект + задания для самостоятельной работы · раздаточный материал · ответы в конце</p>
+
+  <h2>1. Числовые множества</h2>
+  <p><b>Натуральные</b> ℕ = {1, 2, 3, …} — числа для счёта предметов (нуль не входит). Сумма и произведение натуральных — натуральные.</p>
+  <p><b>Целые</b> ℤ = {…, −2, −1, 0, 1, 2, …}: натуральные, противоположные им и нуль. Числа a и −a — противоположные, a + (−a) = 0.</p>
+  <p><b>Рациональные</b> ℚ — все числа вида m/n, где m — целое, n — натуральное. <b>Иррациональные</b> I — бесконечные непериодические десятичные дроби (π = 3,141592…, e = 2,718281…, √2 = 1,414213…). <b>Действительные</b> ℝ = ℚ ∪ I — вся числовая прямая.</p>
+  <div class="p-fm">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ;&nbsp;&nbsp; 0 ∈ ℤ, 0 ∉ ℕ;&nbsp;&nbsp; π, e, √2 ∈ I</div>
+
+  <h2>2. Дроби и десятичные записи</h2>
+  <p>Равенство дробей: a/b = c/d ⇔ a·d = b·c. Дробь со знаменателем 10, 100, 1000… записывается конечной десятичной: 7/10 = 0,7; 197/100 = 1,97.</p>
+  <p>Если знаменатель несократимой дроби содержит простые множители, отличные от 2 и 5, — десятичная запись бесконечная периодическая: 11/21 = 0,(523809); 17/63 = 0,(269841). Период <b>чистый</b> (сразу после запятой) или <b>смешанный</b>.</p>
+  <p><b>Чистый период → дробь:</b> период в числитель, столько девяток, сколько цифр в периоде, — в знаменатель.</p>
+  <div class="p-fm">0,(6) = 6/9 = 2/3;&nbsp;&nbsp; 0,(057) = 57/999 = 19/333</div>
+  <p><b>Смешанный период → дробь:</b> (число до второго периода − число до первого периода) / (девятки по числу цифр периода, затем нули по числу цифр до периода).</p>
+  <div class="p-fm">0,5(3) = (53−5)/90 = 48/90 = 8/15;&nbsp;&nbsp; 1,8(3) = (183−18)/90 = 165/90 = 11/6;&nbsp;&nbsp; 0,3(45) = (345−3)/990 = 342/990 = 19/55</div>
+  <p class="p-note">Исключение — период 9: 0,6(9) = (69−6)/90 = 63/90 = 0,7 (конечная дробь).</p>
+
+  <h2>3. Законы действий (для всех рациональных и действительных чисел)</h2>
+  <div class="p-fm">a+b = b+a;&nbsp; (a+b)+c = a+(b+c);&nbsp; a+0 = a;&nbsp; a+(−a) = 0<br>
+  a·b = b·a;&nbsp; (a·b)·c = a·(b·c);&nbsp; a·1 = a;&nbsp; a·(1/a) = 1 при a ≠ 0<br>
+  (a+b)·c = a·c + b·c (распределительный)<br>
+  a&lt;b, b&lt;c ⇒ a&lt;c;&nbsp;&nbsp; a&lt;b ⇒ a+c&lt;b+c<br>
+  a&lt;b, c&gt;0 ⇒ ac&lt;bc;&nbsp;&nbsp; a&lt;b, c&lt;0 ⇒ ac&gt;bc</div>
+  <p><b>Формулы сокращённого умножения:</b></p>
+  <div class="p-fm">(a±b)² = a² ± 2ab + b²;&nbsp;&nbsp; a² − b² = (a−b)(a+b)<br>
+  a³ ± b³ = (a±b)(a² ∓ ab + b²);&nbsp;&nbsp; (a±b)³ = a³ ± 3a²b + 3ab² ± b³<br>
+  (a+b+c)² = a² + b² + c² + 2ab + 2ac + 2bc</div>
+  <p><b>Модуль:</b> |a| = a при a ≥ 0; |a| = −a при a &lt; 0. <b>Деление на нуль недопустимо.</b></p>
+
+  <h2>4. Промежутки числовой прямой</h2>
+  <table>
+    <tr><th>Запись</th><th>Неравенство</th><th>Название</th></tr>
+    <tr><td>[a; b]</td><td>a ≤ x ≤ b</td><td>отрезок, длина b − a</td></tr>
+    <tr><td>(a; b)</td><td>a &lt; x &lt; b</td><td>интервал</td></tr>
+    <tr><td>(a; b], [a; b)</td><td>a &lt; x ≤ b, a ≤ x &lt; b</td><td>полуоткрытые</td></tr>
+    <tr><td>[a; +∞), (a; +∞)</td><td>x ≥ a, x &gt; a</td><td>лучи</td></tr>
+    <tr><td>(−∞; a], (−∞; a)</td><td>x ≤ a, x &lt; a</td><td>лучи</td></tr>
+    <tr><td>(−∞; +∞)</td><td>x ∈ ℝ</td><td>вся прямая</td></tr>
+    <tr><td>(a−δ; a+δ)</td><td>a−δ &lt; x &lt; a+δ</td><td>δ-окрестность точки a</td></tr>
+  </table>
+
+  <h2 class="pb">5. Погрешности приближений</h2>
+  <p>x — точное значение, a — приближённое. <b>Погрешность</b> Δx = x − a; <b>абсолютная</b> |Δx| = |x − a|; <b>относительная</b> δ = |Δx|/|a| (часто в процентах). x = a + Δx.</p>
+  <div class="p-fm">x = a ± h ⇔ a − h ≤ x ≤ a + h;&nbsp;&nbsp; по границам L ≤ x ≤ U: a = (L+U)/2, h = (U−L)/2</div>
+  <p>Примеры: 1284 → 1300: |Δ| = 16; 1284 → 1280: |Δ| = 4. Для x = 2/3 лучшее из приближений 0,6; 0,66; 0,67 — это 0,67 (|Δ| = 1/300). 197 → 200: δ = 3/200 = 1,5%. Арбуз 3600 г, гиря 50 г: δ ≤ 50/3600 ≈ 1,4%. 1/9 ≈ 0,111: Δx = 1/9000, δ = 1/999 ≈ 0,1%. Измерения L = (10,0 ± 0,1) м и d = (2,5 ± 0,1) мм: δ = 1% и 4% — длина измерена точнее.</p>
+
+  <h2>6. Верные и значащие цифры</h2>
+  <p>Цифра в разряде 10ᵏ <b>верна в широком смысле</b>, если абсолютная погрешность ≤ 10ᵏ; <b>в строгом смысле</b> — если ≤ ½·10ᵏ. Первая неверная цифра — <b>сомнительная</b>. Запись правильная, если все цифры верные; верные нули в конце выписывать обязательно (109,070 точнее, чем 109,07).</p>
+  <p><b>Значащие цифры</b> — все ненулевые, нули между значащими и нули в конце, выражающие верные знаки: 0,2409 — 4 значащие; 24,09 — 4; 100,700 — 6; 0,00500 — 3.</p>
+  <div class="p-fm">a = 2,91385, Δa = 0,0097 → верны (широко) 2, 9, 1;&nbsp;&nbsp; 6,328 при Δ = 0,0007 → цифра 8 верна<br>π ≈ 3,142 → все цифры верны;&nbsp;&nbsp; погрешность округления Δокр = |x − x₁|</div>
+
+  <h2>7. Строгие правила округления</h2>
+  <p><b>Правило 1.</b> Первая отбрасываемая цифра &gt; 5, либо = 5 и за ней есть значащие цифры → последняя сохраняемая +1: 74,28 → 74,3; 74,253 → 74,3.</p>
+  <p><b>Правило 2.</b> Первая отбрасываемая цифра &lt; 5 → сохраняемая без изменения: 74,24 → 74,2.</p>
+  <p><b>Правило 3.</b> Отбрасывается ровно 5 без значащих цифр за ней → сохраняемая чётная остаётся, нечётная +1: 74,25 → 74,2; 74,35 → 74,4; 2,5 → 2; 3,5 → 4.</p>
+  <p class="p-note">Упрощённое «школьное» правило (5 всегда вверх) отличается от строгого. В заданиях ниже — только строгие правила.</p>
+
+  <h2 class="pb">Задания для самостоятельной работы</h2>
+  <div id="printTasks"></div>
+  <h2 class="pb">Ответы</h2>
+  <div id="printAnswers"></div>
+  <p class="p-note" style="margin-top:14pt">Сгенерировано интерактивным конспектом «Раздел 1 · Действительные числа». Тренируйтесь дальше: тренажёр на сайте генерирует неограниченное число вариантов таких задач.</p>
+</div>
+
+<script>
+"use strict";
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmtN=(v,dp=6)=>{if(!isFinite(v))return "∞";const r=Math.round(v*1e6)/1e6;if(Number.isInteger(r))return String(r).replace("-", "−");let s=r.toFixed(dp).replace(/0+$/,"").replace(/\.$/,"");return s.replace(".",",").replace("-","−");};
+const disp=s=>String(s).replace(/-/g,"−");
+const fracHtml=(n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';
+const REDRAWS=[];
+
+/* ================= ТОЧНЫЕ ДРОБИ (BigInt) ================= */
+const gcdB=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+const gcdN=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+const Fr={
+  make(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw new Error("den0");if(d<0n){n=-n;d=-d;}const g=gcdB(n<0n?-n:n,d)||1n;return{n:n/g,d:d/g};},
+  add(a,b){return Fr.make(a.n*b.d+b.n*a.d,a.d*b.d);},
+  sub(a,b){return Fr.make(a.n*b.d-b.n*a.d,a.d*b.d);},
+  mul(a,b){return Fr.make(a.n*b.n,a.d*b.d);},
+  div(a,b){if(b.n===0n)throw new Error("div0");return Fr.make(a.n*b.d,a.d*b.n);},
+  abs(a){return{n:a.n<0n?-a.n:a.n,d:a.d};},
+  neg(a){return{n:-a.n,d:a.d};},
+  cmp(a,b){const v=a.n*b.d-b.n*a.d;return v<0n?-1:v>0n?1:0;},
+  eq(a,b){return a.n===b.n&&a.d===b.d;},
+  isZero(a){return a.n===0n;},
+  num(a){return Number(a.n)/Number(a.d);},
+  str(a){return a.d===1n?a.n.toString():a.n.toString()+"/"+a.d;},
+  mixed(a){if(a.d===1n)return null;const neg=a.n<0n;const n=neg?-a.n:a.n;const w=n/a.d,r=n%a.d;if(w===0n)return null;if(r===0n)return (neg?"−":"")+w;return (neg?"−":"")+w+" "+r+"/"+a.d;},
+  approx(a,dp=6){const v=Fr.num(a);if(!isFinite(v))return "—";if(Number.isInteger(v))return String(v);if(v!==0&&Math.abs(v)<1e-7)return v.toExponential(2).replace(".",",");let s=v.toFixed(dp);if(s.includes("."))s=s.replace(/0+$/,"").replace(/\.$/,"");return s.replace(".",",");}
+};
+function parseF(raw){
+  if(raw==null)return null;
+  let s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,"").replace(",",".");
+  if(!s)return null;
+  if(s.includes("/")){const m=s.match(/^([+-]?\d{1,15})\/(\d{1,15})$/);if(!m||BigInt(m[2])===0n)return null;return Fr.make(BigInt(m[1]),BigInt(m[2]));}
+  const m=s.match(/^([+-]?)(\d{0,15})(?:\.(\d{0,15}))?$/);
+  if(!m)return null;
+  const int=m[2]||"",frac=m[3]||"";
+  if(!int&&!frac)return null;
+  return Fr.make(BigInt(m[1]+(int||"0")+frac),10n**BigInt(frac.length));
+}
+/* ================= МАТЕМАТИКА РАЗДЕЛА ================= */
+function decimalExpansion(m,n){ // Numbers, n>0
+  const g=gcdN(Math.abs(m),n)||1;const mR=Math.abs(m)/g,nR=n/g;const neg=m<0;
+  let ip=Math.floor(mR/nR),r=mR%nR;
+  if(r===0)return{neg,ip:String(ip),pre:"",per:null,finite:true,mR,nR};
+  const digits=[],seen=new Map();
+  while(r!==0&&!seen.has(r)&&digits.length<12000){seen.set(r,digits.length);r*=10;digits.push(Math.floor(r/nR));r%=nR;}
+  if(r===0)return{neg,ip:String(ip),pre:digits.join(""),per:null,finite:true,mR,nR};
+  const st=seen.get(r);
+  return{neg,ip:String(ip),pre:digits.slice(0,st).join(""),per:digits.slice(st).join(""),finite:false,mR,nR};
+}
+const expStr=e=>(e.neg?"−":"")+e.ip+((e.pre||e.per)?","+e.pre:"")+(e.per?"("+e.per+")":"");
+const expHtml=e=>esc((e.neg?"−":"")+e.ip+((e.pre||e.per)?","+e.pre:""))+(e.per?'<span class="per">('+esc(e.per)+")</span>":"");
+function factorize(n){const f=[];let d=2;while(d*d<=n){let c=0;while(n%d===0){n/=d;c++;}if(c)f.push(c>1?d+"^"+c:String(d));d++;}if(n>1)f.push(String(n));return f.join("·");}
+function parsePeriodic(raw){
+  let s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,"").replace(/(\.\.\.|…)$/,"");
+  const m=s.match(/^([+-]?)(\d{0,4})(?:[.,](\d{0,3}))?(?:\((\d{1,4})\))?$/);
+  if(!m)return null;
+  const sign=m[1],I=m[2]||"",f=m[3]||"",p=m[4]||null;
+  if(!I&&!f&&!p)return null;
+  const I0=I||"0";
+  if(!p){
+    const fr=Fr.make(BigInt(sign+I0+f),10n**BigInt(f.length));
+    return{fr,kind:"finite",I:I0,f,p:null};
+  }
+  const A=BigInt(sign+I0+f+p),B=BigInt(sign+I0+f);
+  const num=A-B,den=(10n**BigInt(p.length)-1n)*(10n**BigInt(f.length));
+  return{fr:Fr.make(num,den),kind:f?"mixed":"pure",I:I0,f,p,A:A.toString(),B:B.toString()};
+}
+function parseDecimalParts(raw){
+  let s=String(raw).trim().replace(/−/g,"-").replace(/\s+/g,"");
+  s=s.replace(/^([+-]?)[.,]/,"$10.");
+  const m=s.match(/^([+-]?)(\d{1,12})(?:[.,](\d{0,12}))?$/);
+  if(!m)return null;
+  let int=m[2].replace(/^0+(?=\d)/,"");
+  return{neg:m[1]==="-",int,frac:m[3]||""};
+}
+function roundStrict(raw,k){
+  const p=parseDecimalParts(raw);if(!p)return null;
+  const fracP=k>0?p.frac.padEnd(k,"0"):p.frac;
+  const digits=p.int+fracP,intLen=p.int.length,c=intLen+k;
+  const apply=(keptStr,up)=>{
+    let arr=keptStr.split("");
+    if(up){let i=arr.length-1;while(i>=0&&arr[i]==="9"){arr[i]="0";i--;}if(i<0)arr.unshift("1");else arr[i]=String(+arr[i]+1);}
+    let s=arr.join(""),outInt,outFrac;
+    if(k>=0){if(k===0){outInt=s||"0";outFrac="";}else{outInt=s.slice(0,s.length-k)||"0";outFrac=s.slice(s.length-k).padStart(k,"0");}}
+    else{outInt=s+"0".repeat(-k);outFrac="";}
+    outInt=outInt.replace(/^0+(?=\d)/,"")||"0";
+    const zero=outInt==="0"&&(!outFrac||/^0+$/.test(outFrac));
+    return (p.neg&&!zero?"-":"")+outInt+(outFrac?","+outFrac:"");
+  };
+  if(c<0){
+    return{out:"0",school:"0",rule:2,up:false,d1:null,restSig:false,lastKept:"0",kept:"",dropped:digits,intLen,k,neg:p.neg,parts:p,zeroCase:true,delta:Fr.abs(parseF(raw))};
+  }
+  const kept=digits.slice(0,c),dropped=digits.slice(c);
+  const d1=dropped[0]||null,restSig=/[1-9]/.test(dropped.slice(1)),lastKept=kept?kept[kept.length-1]:"0";
+  let up,rule;
+  if(d1===null){up=false;rule=0;}
+  else if(+d1>5){up=true;rule=1;}
+  else if(d1==="5"&&restSig){up=true;rule=1;}
+  else if(+d1<5){up=false;rule=2;}
+  else{up=(+lastKept)%2===1;rule=3;}
+  const schoolUp=d1!==null&&+d1>=5;
+  const out=apply(kept,up),school=apply(kept,schoolUp);
+  const delta=Fr.abs(Fr.sub(parseF(raw),parseF(out)));
+  return{out,school,rule,up,d1,restSig,lastKept,kept,dropped,intLen,k,neg:p.neg,parts:p,zeroCase:false,delta};
+}
+const PLACE_NAMES={4:"десятки тысяч",3:"тысячи",2:"сотни",1:"десятки",0:"единицы","-1":"десятые","-2":"сотые","-3":"тысячные","-4":"десятитысячные","-5":"стотысячные","-6":"миллионные"};
+function analyzeDigits(aStr,deltaFr,strict){
+  const p=parseDecimalParts(aStr);if(!p)return null;
+  const tiles=[];const intLen=p.int.length;
+  for(let i=0;i<intLen;i++)tiles.push({ch:p.int[i],exp:intLen-1-i,isFrac:false});
+  for(let j=0;j<p.frac.length;j++)tiles.push({ch:p.frac[j],exp:-(j+1),isFrac:true});
+  let first=-1,last=-1;
+  tiles.forEach((t,i)=>{if(t.ch!=="0"){if(first<0)first=i;last=i;}});
+  if(first<0)return{tiles,sigCount:0,okCount:0,none:true,intTrail:false,commaAfter:intLen};
+  let okCount=0,firstBad=-1,sigCount=0;
+  tiles.forEach((t,i)=>{
+    t.sig=i>=first&&(i<=last||t.isFrac);
+    if(t.sig){sigCount++;
+      const unit=t.exp>=0?Fr.make(10n**BigInt(t.exp)):Fr.make(1n,10n**BigInt(-t.exp));
+      t.ok=strict?Fr.cmp(Fr.mul(deltaFr,Fr.make(2n)),unit)<=0:Fr.cmp(deltaFr,unit)<=0;
+      if(t.ok)okCount++;else if(firstBad<0)firstBad=i;
+    }
+  });
+  t=firstBad;
+  tiles.forEach((t2,i)=>{t2.doubt=i===firstBad;});
+  const intTrail=p.frac===""&&last<intLen-1;
+  return{tiles,sigCount,okCount,none:false,intTrail,commaAfter:intLen};
+}
+
+/* ================= ХРАНИЛИЩЕ / СОСТОЯНИЕ ================= */
+const TOPICS=[["s1","Натуральные и целые числа"],["s2","Рациональные числа и дроби"],["s3","Законы действий"],["s4","ℝ, иррациональные, промежутки"],["s5","Погрешности"],["s6","Верные и значащие цифры"],["s7","Строгое округление"]];
+let state={read:{},quiz:{},tr:{total:0,correct:0,streak:0,best:0},theme:"dark",sound:true};
+try{const raw=localStorage.getItem("r1-progress");if(raw){const d=JSON.parse(raw);state=Object.assign(state,d);state.tr=Object.assign({total:0,correct:0,streak:0,best:0},d.tr||{});}}catch(e){}
+function save(){try{localStorage.setItem("r1-progress",JSON.stringify(state));}catch(e){}}
+
+/* ================= ЗВУК ================= */
+const AudioFX={
+  ctx:null,
+  ensure(){try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC();}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();}catch(e){}},
+  tone(f,t0,dur,type,vol){const c=this.ctx;if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);g.gain.setValueAtTime(0.0001,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,c.currentTime+t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+0.05);},
+  play(name){if(!state.sound)return;this.ensure();if(!this.ctx)return;
+    if(name==="click")this.tone(660,0,0.05,"square",0.03);
+    else if(name==="ok"){this.tone(523.25,0,0.1,"sine",0.08);this.tone(783.99,0.09,0.14,"sine",0.08);}
+    else if(name==="bad"){this.tone(196,0,0.16,"triangle",0.07);this.tone(147,0.1,0.2,"triangle",0.06);}
+    else if(name==="done"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,i*0.09,0.16,"sine",0.07));}
+    else if(name==="tick")this.tone(440,0,0.05,"sine",0.04);
+  }
+};
+/* ================= ТОСТЫ / КОНФЕТТИ ================= */
+function toast(msg,kind){const t=document.createElement("div");t.className="toast"+(kind?" "+kind:"");t.textContent=msg;$("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),350);},2600);}
+function burst(el,big){
+  if(RM||!el)return;
+  const b=document.createElement("div");b.className="burst";
+  const cols=[CV("--blue"),CV("--cyan"),CV("--violet"),CV("--green"),CV("--amber"),CV("--magenta")];
+  const n=big?26:14;
+  for(let i=0;i<n;i++){const s=document.createElement("i");
+    s.style.setProperty("--c",pick(cols));
+    s.style.setProperty("--dx",ri(-130,big?260:170)+"px");
+    s.style.setProperty("--dy",ri(-110,70)+"px");
+    s.style.setProperty("--rr",ri(-260,260)+"deg");
+    s.style.animationDelay=(Math.random()*0.08)+"s";
+    b.appendChild(s);}
+  el.appendChild(b);setTimeout(()=>b.remove(),1100);
+}
+function shake(el){if(!el)return;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}
+
+/* ================= ТЕМА / ЗВУК-КНОПКИ ================= */
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  $("#themeBtn").innerHTML='<svg class="ic"><use href="#i-'+(t==="dark"?"moon":"sun")+'"/></svg>';
+  REDRAWS.forEach(f=>{try{f();}catch(e){}});
+}
+$("#themeBtn").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";save();applyTheme(state.theme);AudioFX.play("tick");toast(state.theme==="dark"?"Тема: ночная тетрадь":"Тема: миллиметровка");});
+function renderSound(){
+  const b=$("#soundBtn");
+  b.innerHTML='<svg class="ic"><use href="#i-'+(state.sound?"sound":"mute")+'"/></svg>';
+  b.classList.toggle("off",!state.sound);
+  b.setAttribute("aria-label",state.sound?"Звук включён":"Звук выключен");
+  b.title=state.sound?"Звук включён — нажмите, чтобы выключить":"Звук выключен — нажмите, чтобы включить";
+}
+$("#soundBtn").addEventListener("click",()=>{state.sound=!state.sound;save();renderSound();if(state.sound)AudioFX.play("ok");toast(state.sound?"Звук включён":"Звук выключен",state.sound?"ok":"warn");});
+
+/* ================= НАВИГАЦИЯ ================= */
+const menuBtn=$("#menuBtn"),navLinks=$("#navLinks");
+menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.innerHTML='<svg class="ic"><use href="#i-'+(open?"x":"menu")+'"/></svg>';});
+navLinks.addEventListener("click",e=>{if(e.target.closest("a")){navLinks.classList.remove("open");menuBtn.innerHTML='<svg class="ic"><use href="#i-menu"/></svg>';}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){navLinks.classList.remove("open");menuBtn.innerHTML='<svg class="ic"><use href="#i-menu"/></svg>';}});
+let scrollTick=false;
+window.addEventListener("scroll",()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $("#scrollProgress").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  $("#toTop").classList.toggle("show",h.scrollTop>600);
+  const sy=h.scrollTop;
+  $$("#symbols span").forEach((s,i)=>{s.style.marginTop=(sy*(0.04+(i%4)*0.025))+"px";});
+  scrollTick=false;});},{passive:true});
+$("#toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:RM?"auto":"smooth"}));
+const secIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;$$("#navLinks a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+id));}});},{rootMargin:"-40% 0px -55% 0px"});
+$$("section.topic").forEach(s=>secIO.observe(s));
+const rvIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rvIO.unobserve(en.target);}});},{threshold:0.1});
+$$(".rv").forEach(el=>rvIO.observe(el));
+
+/* ================= ПРОГРЕСС / КВИЗЫ ================= */
+function renderProgress(){
+  const done=TOPICS.filter(([id])=>state.read[id]).length;
+  const p=done/TOPICS.length;
+  $("#ringFg").style.strokeDashoffset=String(213.6*(1-p));
+  $("#ringPct").textContent=Math.round(p*100)+"%";
+  $$("#progressList a").forEach(a=>{a.querySelector(".pdot").classList.toggle("on",!!state.read[a.dataset.topic]);});
+  $$("#navLinks a").forEach(a=>{const d=a.querySelector(".ndot");if(d)d.classList.toggle("on",!!state.read[a.getAttribute("href").slice(1)]);});
+  $$("[data-mark]").forEach(b=>{const on=!!state.read[b.dataset.mark];b.classList.toggle("done",on);b.querySelector("span").textContent=on?"Тема изучена ✓":"Отметить тему изученной";});
+  const t=state.tr;
+  $("#heroTrainerStat").innerHTML="Тренажёр: решено <b>"+t.total+"</b> задач"+(t.total?" · точность <b>"+Math.round(t.correct/t.total*100)+"%</b>":"");
+}
+function markRead(id,v){
+  state.read[id]=v;save();renderProgress();
+  if(v&&TOPICS.every(([tid])=>state.read[tid])){toast("Все 7 тем изучены! Отличная работа 🎉","ok");AudioFX.play("done");}
+}
+$("#progressList").innerHTML=TOPICS.map(([id,name],i)=>'<a href="#'+id+'" data-topic="'+id+'"><span class="pdot"></span><i>0'+(i+1)+'</i>'+name+"</a>").join("");
+$$("[data-mark]").forEach(b=>b.addEventListener("click",()=>{const v=!state.read[b.dataset.mark];markRead(b.dataset.mark,v);AudioFX.play(v?"ok":"click");if(v)burst(b,false);}));
+const QUIZZES={
+  s1:{q:"Какое из чисел НЕ является натуральным?",opts:["1","7","0","100"],c:2,ex:"ℕ = {1, 2, 3, …} — числа для счёта предметов. Нуль к ним не относится: он появился при расширении до целых чисел ℤ."},
+  s2:{q:"Чему равна периодическая дробь 0,(6)?",opts:["6/10","2/3","1/6","3/5"],c:1,ex:"Чистый период: 0,(6) = 6/9 = 2/3. Период — в числитель; столько девяток, сколько цифр в периоде, — в знаменатель."},
+  s3:{q:"Обе части неравенства a < b умножили на −2. Что стало со знаком?",opts:["Остался прежним","Изменился на противоположный","Стало равенством","Знак исчез"],c:1,ex:"При умножении на отрицательное число знак переворачивается: −2a > −2b. А умножение на нуль превратило бы неравенство в равенство 0 = 0."},
+  s4:{q:"Какое из чисел иррациональное?",opts:["0,(3)","22/7","√2","−15"],c:2,ex:"√2 — бесконечная непериодическая дробь. 22/7 — рациональное приближение π (само π иррационально!), 0,(3) = 1/3, −15 — целое."},
+  s5:{q:"В школе 197 учащихся; число округлили до 200. Относительная погрешность ≈ …",opts:["1,5%","3%","0,15%","15%"],c:0,ex:"δ = |Δx|/|a| = 3/200 = 0,015 = 1,5%. Абсолютная погрешность равна 3."},
+  s6:{q:"Сколько значащих цифр в записи 100,700?",opts:["3","4","5","6"],c:3,ex:"Все цифры кроме ведущих нулей: 1, 0, 0, 7, 0, 0. Нули между значащими и нули в конце дробной части выражают верные знаки — они значащие."},
+  s7:{q:"Округлите 74,25 до десятых по СТРОГИМ правилам.",opts:["74,3","74,2","74,25","75"],c:1,ex:"Отбрасывается ровно 5, значащих цифр за ней нет. Сохраняемая цифра 2 — чётная, оставляем: 74,2 (правило 3). «Школьное» правило дало бы 74,3."}
+};
+function buildQuizzes(){
+  $$("[data-quiz]").forEach(box=>{
+    const sid=box.dataset.quiz,d=QUIZZES[sid];if(!d)return;
+    box.innerHTML='<h3><svg class="ic"><use href="#i-target"/></svg>Проверь себя</h3><div class="q">'+d.q+'</div><div class="quiz-opts">'+
+      d.opts.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'"><i>'+String.fromCharCode(65+i)+"</i>"+esc(o)+"</button>").join("")+
+      '</div><div class="quiz-expl">'+d.ex+"</div>";
+    const opts=box.querySelectorAll(".opt"),expl=box.querySelector(".quiz-expl");
+    const lockCorrect=()=>{opts.forEach((b,i)=>{b.disabled=true;b.classList.toggle("correct",i===d.c);b.classList.toggle("dim",i!==d.c);});expl.classList.add("show");};
+    if(state.quiz[sid])lockCorrect();
+    opts.forEach(b=>b.addEventListener("click",()=>{
+      if(state.quiz[sid])return;
+      const i=+b.dataset.i;
+      if(i===d.c){state.quiz[sid]=true;save();lockCorrect();markRead(sid,true);AudioFX.play("ok");burst(box,false);}
+      else{b.classList.add("wrong");shake(box);AudioFX.play("bad");setTimeout(()=>b.classList.remove("wrong"),900);toast("Не совсем — попробуйте ещё раз","warn");}
+    }));
+  });
+}
+
+/* ================= HERO: символы + канвас ================= */
+(function(){
+  const syms=["√2","π","∈","⊂","Δx","δ","0,(3)","ℝ","±","e","½","∞","ℚ","≈"];
+  const cols=["--cyan","--violet","--magenta","--amber","--green","--blue"];
+  const host=$("#symbols");
+  syms.forEach((s,i)=>{const el=document.createElement("span");el.textContent=s;
+    el.style.left=(3+((i*67)%94))+"%";el.style.top=(6+((i*41)%78))+"%";
+    el.style.fontSize=(17+((i*13)%30))+"px";el.style.color="var("+cols[i%cols.length]+")";
+    el.style.setProperty("--dur",(8+(i%6)*2)+"s");el.style.animationDelay=(-i*1.3)+"s";
+    host.appendChild(el);});
+})();
+(function(){
+  const cv=$("#heroCanvas"),ctx=cv.getContext("2d");
+  let W=0,H=0,dpr=1,run=false,raf=0,t=0,last=0,pal={};
+  const marks=[{x:Math.PI,l:"π",c:"magenta"},{x:Math.E,l:"e",c:"magenta"},{x:Math.SQRT2,l:"√2",c:"magenta"},{x:2/3,l:"0,(6)",c:"violet"},{x:-Math.PI,l:"−π",c:"magenta"},{x:-2.5,l:"−2,5",c:"violet"},{x:0,l:"0",c:"blue"},{x:3,l:"3",c:"green"},{x:-5,l:"−5",c:"blue"},{x:1.618,l:"φ",c:"magenta"}];
+  function refreshPal(){pal={ink:CV("--ink"),muted:CV("--muted"),line:CV("--line2"),blue:CV("--blue"),violet:CV("--violet"),magenta:CV("--magenta"),green:CV("--green"),cyan:CV("--cyan"),bg:CV("--bg0")};}
+  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);
+    if(r.width<2)return;
+    if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}
+    W=r.width;H=r.height;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function draw(){
+    if(W<2)return;
+    ctx.clearRect(0,0,W,H);
+    const scale=W/17,center=Math.sin(t*0.07)*1.6,ax=H*0.56;
+    const px=x=>W/2+(x-center)*scale;
+    const grad=ctx.createLinearGradient(0,0,W,0);
+    grad.addColorStop(0,"rgba(0,0,0,0)");grad.addColorStop(0.15,pal.line);grad.addColorStop(0.85,pal.line);grad.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.strokeStyle=grad;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,ax);ctx.lineTo(W,ax);ctx.stroke();
+    ctx.font="11px Consolas,monospace";ctx.textAlign="center";
+    for(let v=Math.ceil(center-W/2/scale);v<=center+W/2/scale;v++){
+      const x=px(v);if(x<-10||x>W+10)continue;
+      ctx.strokeStyle=pal.line;ctx.beginPath();ctx.moveTo(x,ax-5);ctx.lineTo(x,ax+5);ctx.stroke();
+      ctx.fillStyle=pal.muted;ctx.globalAlpha=0.6;ctx.fillText(String(v),x,ax+20);ctx.globalAlpha=1;
+    }
+    marks.forEach((m,i)=>{
+      const x=px(m.x);if(x<-40||x>W+40)return;
+      const bob=RM?0:Math.sin(t*0.9+i*1.7)*4;
+      const up=i%2===0,y=ax+(up?-26:26)+bob;
+      const col=pal[m.c]||pal.blue;
+      ctx.strokeStyle=col;ctx.globalAlpha=0.35;ctx.beginPath();ctx.moveTo(x,ax);ctx.lineTo(x,y);ctx.stroke();ctx.globalAlpha=1;
+      ctx.save();ctx.shadowColor=col;ctx.shadowBlur=14;ctx.fillStyle=col;
+      ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.restore();
+      ctx.fillStyle=col;ctx.font="600 13px Consolas,monospace";
+      ctx.fillText(m.l,x,y+(up?-12:20));
+    });
+  }
+  function loop(ts){if(!run)return;if(!last)last=ts;const dt=Math.min(0.05,(ts-last)/1000);last=ts;t+=dt;draw();raf=requestAnimationFrame(loop);}
+  function start(){if(run||RM)return;run=true;last=0;raf=requestAnimationFrame(loop);}
+  function stop(){run=false;cancelAnimationFrame(raf);}
+  refreshPal();size();draw();
+  REDRAWS.push(()=>{refreshPal();size();draw();});
+  new ResizeObserver(()=>{size();draw();}).observe(cv);
+  if(!RM){
+    new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting&&!document.hidden?start():stop();});},{threshold:0.05}).observe(cv);
+    document.addEventListener("visibilitychange",()=>{document.hidden?stop():start();});
+    start();
+  }
+})();
+
+/* ================= ВИДЖЕТ: ЧИСЛОВАЯ ПРЯМАЯ ================= */
+(function(){
+  const cv=$("#nlCanvas"),ctx=cv.getContext("2d"),info=$("#nlInfo");
+  let W=0,H=280,dpr=1,center=0.5,scale=62,sel=null,opp=false,tween=null,pal={};
+  const layers={nat:true,int:true,rat:false,irr:false};
+  const MARKS=[
+    {x:Math.PI,l:"π",kind:"irr",approx:"3,14159265…",name:"π — длина окружности / диаметр"},
+    {x:Math.E,l:"e",kind:"irr",approx:"2,71828182…",name:"e — основание натуральных логарифмов"},
+    {x:Math.SQRT2,l:"√2",kind:"irr",approx:"1,41421356…",name:"√2 — диагональ единичного квадрата"},
+    {x:-Math.SQRT2,l:"−√2",kind:"irr",approx:"−1,41421356…",name:"−√2"},
+    {x:1.6180339887,l:"φ",kind:"irr",approx:"1,61803398…",name:"φ — золотое сечение"},
+    {x:-Math.PI,l:"−π",kind:"irr",approx:"−3,14159265…",name:"−π"},
+    {x:0.5,l:"1/2",kind:"rat",m:1,n:2},{x:-0.75,l:"−3/4",kind:"rat",m:-3,n:4},
+    {x:2/3,l:"2/3",kind:"rat",m:2,n:3},{x:2.5,l:"5/2",kind:"rat",m:5,n:2},
+    {x:7/3,l:"7/3",kind:"rat",m:7,n:3},{x:-2.5,l:"−5/2",kind:"rat",m:-5,n:2}
+  ];
+  function refreshPal(){pal={ink:CV("--ink"),muted:CV("--muted"),faint:CV("--faint"),line:CV("--line2"),grid:CV("--grid-c"),blue:CV("--blue"),violet:CV("--violet"),magenta:CV("--magenta"),green:CV("--green"),amber:CV("--amber"),bg2:CV("--bg2")};}
+  function size(){const r=cv.getBoundingClientRect();if(r.width<2)return;dpr=Math.min(2,window.devicePixelRatio||1);
+    if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(H*dpr);}
+    W=r.width;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  const px=x=>W/2+(x-center)*scale, wx=p=>center+(p-W/2)/scale, axY=140;
+  function niceStep(target){const p=Math.pow(10,Math.floor(Math.log10(target)));for(const f of[1,2,5,10])if(f*p>=target)return f*p;return 10*p;}
+  function visibleInts(){const a=Math.floor(wx(0))-1,b=Math.ceil(wx(W))+1,out=[];for(let v=Math.max(a,-100000);v<=Math.min(b,100000);v++)out.push(v);return out;}
+  function draw(){
+    if(W<2)return;
+    ctx.clearRect(0,0,W,H);
+    const step=niceStep(72/scale),minor=step/5;
+    ctx.lineWidth=1;
+    for(let v=Math.ceil(wx(0)/minor)*minor;v<=wx(W);v+=minor){
+      const x=px(v);ctx.strokeStyle=pal.grid;ctx.beginPath();ctx.moveTo(x,20);ctx.lineTo(x,H-20);ctx.stroke();
+    }
+    ctx.strokeStyle=pal.line;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(0,axY);ctx.lineTo(W,axY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W-10,axY-5);ctx.lineTo(W-2,axY);ctx.lineTo(W-10,axY+5);ctx.stroke();
+    ctx.font="11.5px Consolas,monospace";ctx.textAlign="center";
+    const dec=step>=1?0:Math.min(6,Math.ceil(-Math.log10(step)));
+    for(let v=Math.ceil(wx(0)/step)*step;v<=wx(W);v+=step){
+      const x=px(v),vv=Math.abs(v)<step/1e6?0:v;
+      ctx.strokeStyle=pal.line;ctx.beginPath();ctx.moveTo(x,axY-6);ctx.lineTo(x,axY+6);ctx.stroke();
+      ctx.fillStyle=pal.muted;ctx.fillText(vv.toFixed(dec).replace(".",","),x,axY+21);
+    }
+    const ints=visibleInts();
+    if(layers.int){ints.forEach(v=>{const x=px(v);ctx.fillStyle=pal.blue;ctx.beginPath();ctx.arc(x,axY,4,0,7);ctx.fill();});}
+    if(layers.nat){ints.filter(v=>v>=1).forEach(v=>{const x=px(v);ctx.strokeStyle=pal.green;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,axY,7,0,7);ctx.stroke();});}
+    if(layers.rat){MARKS.filter(m=>m.kind==="rat").forEach(m=>{const x=px(m.x);if(x<-30||x>W+30)return;
+      ctx.strokeStyle=pal.violet;ctx.globalAlpha=0.4;ctx.beginPath();ctx.moveTo(x,axY);ctx.lineTo(x,axY-32);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle=pal.violet;ctx.beginPath();ctx.arc(x,axY-32,4.5,0,7);ctx.fill();
+      ctx.font="600 12px Consolas,monospace";ctx.fillText(m.l,x,axY-42);});}
+    if(layers.irr){MARKS.filter(m=>m.kind==="irr").forEach(m=>{const x=px(m.x);if(x<-30||x>W+30)return;
+      ctx.strokeStyle=pal.magenta;ctx.globalAlpha=0.4;ctx.beginPath();ctx.moveTo(x,axY);ctx.lineTo(x,axY+34);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle=pal.magenta;ctx.beginPath();ctx.arc(x,axY+34,4.5,0,7);ctx.fill();
+      ctx.font="600 12.5px Consolas,monospace";ctx.fillText(m.l,x,axY+52);});}
+    if(sel){
+      const x=px(sel.x);
+      ctx.save();ctx.strokeStyle=pal.amber;ctx.setLineDash([4,4]);ctx.globalAlpha=0.7;
+      ctx.beginPath();ctx.moveTo(x,26);ctx.lineTo(x,H-26);ctx.stroke();
+      if(opp){const mx=px(-sel.x);ctx.beginPath();ctx.moveTo(Math.min(x,mx),axY-12);ctx.lineTo(Math.max(x,mx),axY-12);ctx.stroke();ctx.setLineDash([]);
+        ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(mx,axY,7,0,7);ctx.stroke();
+        ctx.fillStyle=pal.amber;ctx.font="600 12px Consolas,monospace";ctx.fillText("−("+sel.l+")",mx,axY-20);}
+      ctx.setLineDash([]);ctx.shadowColor=pal.amber;ctx.shadowBlur=16;
+      ctx.strokeStyle=pal.amber;ctx.lineWidth=2.6;
+      const sy=sel.kind==="rat"?axY-32:sel.kind==="irr"?axY+34:axY;
+      ctx.beginPath();ctx.arc(x,sy,9,0,7);ctx.stroke();ctx.restore();
+    }
+  }
+  function hitList(){
+    const out=[];
+    if(layers.int||layers.nat)visibleInts().forEach(v=>{if(v>=1||layers.int)out.push({x:v,l:String(v),kind:"int",v,y:axY});});
+    if(layers.rat)MARKS.filter(m=>m.kind==="rat").forEach(m=>out.push(Object.assign({y:axY-32},m)));
+    if(layers.irr)MARKS.filter(m=>m.kind==="irr").forEach(m=>out.push(Object.assign({y:axY+34},m)));
+    return out;
+  }
+  function chipHtml(cls,label,yes){return '<span class="setchip '+cls+(yes?" yes":"")+'">'+label+(yes?" ✓":" ✗")+"</span>";}
+  function showInfo(m){
+    let h="",dec="",chips="",extra="";
+    const isInt=m.kind==="int",v=isInt?m.v:0;
+    if(isInt){
+      h=m.l;dec="Десятичная запись: "+m.l+(m.v>=1?" — счёт предметов / номер в ряду":"");
+      chips=chipHtml("n","ℕ",m.v>=1)+chipHtml("z","ℤ",true)+chipHtml("q","ℚ",true)+chipHtml("i","I",false)+chipHtml("r","ℝ",true);
+      extra=m.v===0?"<p style='margin-top:8px'>Нуль — начало отсчёта, целое, но не натуральное число.</p>":(m.v<0?"<p style='margin-top:8px'>Целое отрицательное: противоположно натуральному "+(-m.v)+".</p>":"");
+    }else if(m.kind==="rat"){
+      h=m.l+" — рациональное число";
+      const e=decimalExpansion(m.m,m.n);
+      dec="Десятичная запись: "+expHtml(e)+(e.finite?" (конечная)":" (периодическая)");
+      chips=chipHtml("n","ℕ",false)+chipHtml("z","ℤ",false)+chipHtml("q","ℚ",true)+chipHtml("i","I",false)+chipHtml("r","ℝ",true);
+    }else{
+      h=m.l+" — иррациональное число";
+      dec=(m.name?esc(m.name)+". ":"")+m.approx+" — бесконечная непериодическая дробь, не представима как m/n.";
+      chips=chipHtml("n","ℕ",false)+chipHtml("z","ℤ",false)+chipHtml("q","ℚ",false)+chipHtml("i","I",true)+chipHtml("r","ℝ",true);
+    }
+    let oppLine="";
+    if(opp){const nx=-m.x;oppLine="<p style='margin-top:8px;color:var(--amber)'>Противоположное число: −("+esc(m.l)+") ≈ "+fmtN(nx,6)+(Math.abs(nx-m.x)<1e-12?" (совпадает с собой — это нуль!)":"")+"</p>";}
+    info.innerHTML="<h4>"+esc(h)+"</h4><div>"+dec+"</div><div class='setchips'>"+chips+"</div>"+extra+oppLine;
+  }
+  /* взаимодействие */
+  const pointers=new Map();let dragMoved=0,pinchD=0;
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});dragMoved=0;cv.classList.add("grabbing");if(pointers.size===2){const p=[...pointers.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}});
+  cv.addEventListener("pointermove",e=>{
+    if(!pointers.has(e.pointerId))return;
+    const prev=pointers.get(e.pointerId);
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===1){const dx=e.clientX-prev.x;dragMoved+=Math.abs(dx)+Math.abs(e.clientY-prev.y);center-=dx/scale;draw();}
+    else if(pointers.size===2){const p=[...pointers.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+      if(pinchD>0){const rect=cv.getBoundingClientRect();const mid=(p[0].x+p[1].x)/2-rect.left;const wAt=wx(mid);
+        scale=clamp(scale*d/pinchD,7,420);center=wAt-(mid-W/2)/scale;draw();}
+      pinchD=d;dragMoved=99;}
+  });
+  function endPointer(e){
+    if(pointers.has(e.pointerId)){
+      pointers.delete(e.pointerId);
+      if(pointers.size===0){cv.classList.remove("grabbing");
+        if(dragMoved<6){
+          const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+          let best=null,bd=18;
+          hitList().forEach(m=>{const d=Math.hypot(px(m.x)-mx,m.y-my);if(d<bd){bd=d;best=m;}});
+          if(best){sel=best;showInfo(best);AudioFX.play("tick");draw();}
+        }
+      }
+    }
+  }
+  cv.addEventListener("pointerup",endPointer);cv.addEventListener("pointercancel",endPointer);
+  cv.addEventListener("wheel",e=>{e.preventDefault();const rect=cv.getBoundingClientRect();const mx=e.clientX-rect.left;const wAt=wx(mx);
+    scale=clamp(scale*Math.pow(1.0016,-e.deltaY),7,420);center=wAt-(mx-W/2)/scale;draw();},{passive:false});
+  $("#nlZoomIn").addEventListener("click",()=>{scale=clamp(scale*1.35,7,420);draw();});
+  $("#nlZoomOut").addEventListener("click",()=>{scale=clamp(scale/1.35,7,420);draw();});
+  $$("#nl [data-layer]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.layer;layers[k]=!layers[k];b.classList.toggle("on",layers[k]);AudioFX.play("click");draw();}));
+  $("#nlOpp").addEventListener("click",function(){opp=!opp;this.classList.toggle("on",opp);if(sel)showInfo(sel);draw();});
+  function jumpTo(c,s){
+    if(tween)cancelAnimationFrame(tween.raf);
+    if(RM){center=c;scale=s;draw();return;}
+    const c0=center,s0=Math.log(scale),c1=c,s1=Math.log(s),t0=performance.now();
+    const step=ts=>{const k=clamp((ts-t0)/550,0,1),e=1-Math.pow(1-k,3);
+      center=c0+(c1-c0)*e;scale=Math.exp(s0+(s1-s0)*e);draw();
+      if(k<1)tween={raf:requestAnimationFrame(step)};else tween=null;};
+    tween={raf:requestAnimationFrame(step)};
+  }
+  $$("#nl [data-jump]").forEach(b=>b.addEventListener("click",()=>{
+    const j=b.dataset.jump;
+    if(j==="home"){sel=null;jumpTo(0.5,62);}
+    else if(j==="pi"){layers.irr=true;$('[data-layer="irr"]').classList.add("on");sel=MARKS[0];jumpTo(Math.PI,170);showInfo(sel);}
+    else if(j==="sqrt2"){layers.irr=true;$('[data-layer="irr"]').classList.add("on");sel=MARKS[2];jumpTo(Math.SQRT2,200);showInfo(sel);}
+    else if(j==="twothirds"){layers.rat=true;$('[data-layer="rat"]').classList.add("on");sel=MARKS.find(m=>m.l==="2/3");jumpTo(2/3,230);showInfo(sel);}
+    else if(j==="neg5"){sel={x:-5,l:"−5",kind:"int",v:-5,y:axY};jumpTo(-5,62);showInfo(sel);}
+    AudioFX.play("click");draw();
+  }));
+  refreshPal();size();draw();
+  REDRAWS.push(()=>{refreshPal();size();draw();});
+  new ResizeObserver(()=>{size();draw();}).observe(cv.parentElement);
+})();
+
+/* ================= ВИДЖЕТЫ: ДРОБИ ================= */
+(function(){
+  const mIn=$("#f2dM"),nIn=$("#f2dN"),out=$("#f2dOut"),kind=$("#f2dKind"),why=$("#f2dWhy"),err=$("#f2dErr");
+  function upd(){
+    err.textContent="";
+    const m=parseInt(mIn.value.replace(/\s/g,""),10),n=parseInt(nIn.value.replace(/\s/g,""),10);
+    if(!Number.isFinite(m)||!Number.isFinite(n)||n<=0){out.textContent="…";kind.innerHTML="";why.innerHTML="";err.textContent="Введите целые m и n, знаменатель n ≥ 1.";return;}
+    if(Math.abs(m)>9999||n>9999){err.textContent="Для наглядности ограничьте числа: |m| ≤ 9999, n ≤ 9999.";return;}
+    const e=decimalExpansion(m,n);
+    out.innerHTML=expHtml(e);
+    if(e.finite){kind.innerHTML='<span class="badge-kind fin">Конечная десятичная дробь</span>';
+      why.innerHTML='<span class="row">Сокращаем: '+m+"/"+n+" → "+(e.neg?"−":"")+e.mR+"/"+e.nR+"</span><span class='row'>Знаменатель "+e.nR+" = "+(e.nR===1?"1":factorize(e.nR))+" — только множители 2 и 5 ⇒ запись конечная.</span>";}
+    else{const pure=!e.pre;
+      kind.innerHTML='<span class="badge-kind '+(pure?"pure":"mix")+'">'+(pure?"Чистый период":"Смешанный период")+" · длина периода "+e.per.length+"</span>";
+      why.innerHTML='<span class="row">Сокращаем: '+m+"/"+n+" → "+(e.neg?"−":"")+e.mR+"/"+e.nR+"</span><span class='row'>Знаменатель "+e.nR+" = "+factorize(e.nR)+" — есть множители кроме 2 и 5 ⇒ бесконечная периодическая.</span><span class='row'>Остатки при делении столбиком начинают повторяться — отсюда период.</span>";}
+  }
+  [mIn,nIn].forEach(i=>i.addEventListener("input",upd));
+  const presets=[["11","21"],["17","63"],["7","10"],["197","100"],["5","8"],["7","12"],["1","97"],["2","3"],["13","40"]];
+  $("#f2dPresets").innerHTML=presets.map(p=>'<button class="chip" type="button" data-m="'+p[0]+'" data-n="'+p[1]+'">'+p[0]+"/"+p[1]+"</button>").join("");
+  $("#f2dPresets").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mIn.value=b.dataset.m;nIn.value=b.dataset.n;upd();AudioFX.play("click");});
+  upd();
+})();
+(function(){
+  const inp=$("#d2fIn"),out=$("#d2fOut"),mixed=$("#d2fMixed"),steps=$("#d2fSteps"),err=$("#d2fErr");
+  function upd(){
+    err.textContent="";
+    const r=parsePeriodic(inp.value);
+    if(!r){out.textContent="…";mixed.textContent="";steps.innerHTML="";err.textContent="Формат: 3,(15) · 0,25(13) · 0,5(3) · 0,7. Ограничения: целая часть ≤ 4 цифр, до периода ≤ 3, период ≤ 4.";return;}
+    out.textContent=disp(Fr.str(r.fr));
+    const mx=Fr.mixed(r.fr);mixed.textContent=mx?"= "+mx:"";
+    let h="";
+    if(r.kind==="finite"){
+      h="<span class='row'>Конечная дробь: знаки после запятой → числитель, 10 в степени числа знаков → знаменатель.</span><span class='row'>"+disp(inp.value)+" = "+disp(Fr.str(r.fr))+" (после сокращения)</span>";
+    }else if(r.kind==="pure"){
+      h="<span class='row'>Правило (чистый период): период → числитель; "+r.p.length+" девятк"+(r.p.length===1?"а":"и")+" → знаменатель.</span><span class='row'>"+disp(r.I)+",("+r.p+") = "+r.I+" + "+r.p+"/"+("9".repeat(r.p.length))+" = <b>"+disp(Fr.str(r.fr))+"</b></span>";
+    }else{
+      const den=("9".repeat(r.p.length))+("0".repeat(r.f.length));
+      h="<span class='row'>Число до второго периода: <b>"+r.A+"</b>; до первого: <b>"+r.B+"</b></span><span class='row'>Числитель: "+r.A+" − "+r.B+" = "+(BigInt(r.A)-BigInt(r.B))+"</span><span class='row'>Знаменатель: "+den+" ("+r.p.length+" девятк"+(r.p.length===1?"а":"и")+" по периоду + "+r.f.length+" нул"+(r.f.length===1?"ь":"ей")+" по цифрам до периода)</span><span class='row'>Результат после сокращения: <b>"+disp(Fr.str(r.fr))+"</b></span>";
+    }
+    if(r.p&&/^9+$/.test(r.p))h+="<span class='row' style='color:var(--amber)'>Период 9! Это исключение: дробь равна конечной.</span>";
+    if(r.p&&/^0+$/.test(r.p))h+="<span class='row'>Период 0 — просто конечная дробь.</span>";
+    const back=decimalExpansion(Number(r.fr.n<0n?-r.fr.n:r.fr.n),Number(r.fr.d));
+    h+="<span class='row'>Обратная проверка: "+disp(Fr.str(r.fr))+" = "+expHtml(back)+" ✓</span>";
+    steps.innerHTML=h;
+  }
+  inp.addEventListener("input",upd);
+  const presets=["0,(6)","3,(05)","0,(057)","0,5(3)","1,8(3)","0,3(45)","0,6(9)","0,27","−17"];
+  $("#d2fPresets").innerHTML=presets.map(p=>'<button class="chip" type="button" data-v="'+esc(p)+'">'+esc(p)+"</button>").join("");
+  $("#d2fPresets").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;inp.value=b.dataset.v;upd();AudioFX.play("click");});
+  upd();
+})();
+(function(){
+  const ids=["eqA","eqB","eqC","eqD"].map(id=>$("#"+id)),out=$("#eqOut");
+  function upd(){
+    const v=ids.map(i=>parseInt(i.value,10));
+    if(v.some(x=>!Number.isFinite(x))||v[1]===0||v[3]===0){out.innerHTML="<span class='row'>Введите целые a, b, c, d; знаменатели b и d ≠ 0.</span>";return;}
+    const ad=v[0]*v[3],bc=v[1]*v[2],eq=ad===bc;
+    out.innerHTML="<span class='row'>a·d = "+v[0]+"·"+v[3]+" = <b>"+ad+"</b>&nbsp;&nbsp;&nbsp;b·c = "+v[1]+"·"+v[2]+" = <b>"+bc+"</b></span><span class='row' style='color:"+(eq?"var(--green)":"var(--red)")+"'>"+(eq?"✓ Дроби равны: a·d = b·c":"✗ Дроби не равны: a·d ≠ b·c")+"</span>";
+  }
+  ids.forEach(i=>i.addEventListener("input",upd));upd();
+})();
+
+/* ================= ЗАКОНЫ ================= */
+const LAWS=[
+  ["Переместительный закон сложения","a + b = b + a"],
+  ["Сочетательный закон сложения","(a + b) + c = a + (b + c)"],
+  ["Сложение с нулём","a + 0 = a"],
+  ["Сложение с противоположным","a + (−a) = 0"],
+  ["Переместительный закон умножения","a · b = b · a"],
+  ["Сочетательный закон умножения","(a · b) · c = a · (b · c)"],
+  ["Умножение на единицу","a · 1 = a"],
+  ["Умножение на обратное (a ≠ 0)","a · (1/a) = 1"],
+  ["Распределительный закон","(a + b) · c = a·c + b·c"],
+  ["Транзитивность","a < b, b < c ⇒ a < c"],
+  ["Прибавление числа к неравенству","a < b ⇒ a + c < b + c"],
+  ["Умножение неравенства","c > 0: ac < bc · c < 0: ac > bc"],
+  ["Модуль числа","|a| = a при a ≥ 0; −a при a < 0"],
+  ["Квадрат суммы и разности","(a ± b)² = a² ± 2ab + b²"],
+  ["Деление на нуль","НЕДОПУСТИМО всегда"]
+];
+$("#lawGrid").innerHTML=LAWS.map((l,i)=>'<div class="law-card'+(i===14?" danger":"")+'"><i>'+(i<9?"0":"")+(i+1)+'</i><h4>'+l[0]+'</h4><div class="fm">'+esc(l[1])+"</div></div>").join("");
+function makeStepper(el,val,min,max,cb){
+  el.innerHTML='<button type="button" data-d="-1" aria-label="уменьшить">−</button><b>'+val+'</b><button type="button" data-d="1" aria-label="увеличить">+</button>';
+  let v=val;const b=el.querySelector("b");
+  el.addEventListener("click",e=>{const btn=e.target.closest("[data-d]");if(!btn)return;v=clamp(v+ +btn.dataset.d,min,max);b.textContent=v;AudioFX.play("tick");cb(v);});
+  return{get:()=>v};
+}
+(function(){
+  const sel=$("#lawSel");
+  const defs=[
+    {name:"Переместительный (сложение)",f:"a + b = b + a",L:(a,b,c)=>[fmtS(a)+" + "+fmtS(b),a+b],R:(a,b,c)=>[fmtS(b)+" + "+fmtS(a),b+a]},
+    {name:"Сочетательный (сложение)",f:"(a + b) + c = a + (b + c)",L:(a,b,c)=>["("+fmtS(a)+" + "+fmtS(b)+") + "+fmtS(c),(a+b)+c],R:(a,b,c)=>[fmtS(a)+" + ("+fmtS(b)+" + "+fmtS(c)+")",a+(b+c)]},
+    {name:"Переместительный (умножение)",f:"a · b = b · a",L:(a,b,c)=>[fmtS(a)+" · "+fmtS(b),a*b],R:(a,b,c)=>[fmtS(b)+" · "+fmtS(a),b*a]},
+    {name:"Сочетательный (умножение)",f:"(a · b) · c = a · (b · c)",L:(a,b,c)=>["("+fmtS(a)+" · "+fmtS(b)+") · "+fmtS(c),(a*b)*c],R:(a,b,c)=>[fmtS(a)+" · ("+fmtS(b)+" · "+fmtS(c)+")",a*(b*c)]},
+    {name:"Распределительный",f:"(a + b) · c = a·c + b·c",L:(a,b,c)=>["("+fmtS(a)+" + "+fmtS(b)+") · "+fmtS(c),(a+b)*c],R:(a,b,c)=>[fmtS(a)+"·"+fmtS(c)+" + "+fmtS(b)+"·"+fmtS(c),a*c+b*c]}
+  ];
+  const fmtS=v=>v<0?"("+v+")":String(v);
+  sel.innerHTML=defs.map((d,i)=>'<option value="'+i+'">'+d.name+"</option>").join("");
+  let A=2,B=3,C=4;
+  function upd(){
+    const d=defs[+sel.value]||defs[0];
+    $("#lawFormula").textContent=d.f;
+    const l=d.L(A,B,C),r=d.R(A,B,C);
+    $("#lawL").textContent=l[0];$("#lawLV").textContent=l[1];
+    $("#lawR").textContent=r[0];$("#lawRV").textContent=r[1];
+  }
+  makeStepper($("#stA"),2,-9,9,v=>{A=v;upd();});
+  makeStepper($("#stB"),3,-9,9,v=>{B=v;upd();});
+  makeStepper($("#stC"),4,-9,9,v=>{C=v;upd();});
+  sel.addEventListener("change",()=>{upd();AudioFX.play("click");});
+  upd();
+})();
+(function(){
+  let A=2,B=5,C=2;const range=$("#icRange");
+  const rel=(a,b)=>a<b?"<":a>b?">":"=";
+  const flip=s=>s==="<"?">":s===">"?"<":"=";
+  let lastSign="";
+  function upd(){
+    $("#icVal").textContent=C;
+    range.style.setProperty("--fill",((C+5)/10*100)+"%");
+    const r1=rel(A,B),ac=A*C,bc=B*C;
+    const r2=C>0?r1:C<0?flip(r1):"=";
+    $("#ineq1").innerHTML=A+" <span class='ineq-sign'>"+esc(r1)+"</span> "+B;
+    const cls=C<0?"flip":C===0?"zero":"";
+    $("#ineq2").innerHTML=ac+" <span class='ineq-sign "+cls+(r2!==lastSign?" pop":"")+"'>"+esc(r2)+"</span> "+bc;
+    lastSign=r2;
+    const note=$("#ineqNote");
+    if(C>0){note.textContent="c > 0 — знак неравенства сохранён ✓";note.style.color="var(--green)";}
+    else if(C<0){note.textContent="c < 0 — знак ПЕРЕВЁРНУТ! Это правило 12.";note.style.color="var(--red)";}
+    else{note.textContent="c = 0 — обе части равны нулю, неравенство выродилось в равенство.";note.style.color="var(--amber)";}
+  }
+  makeStepper($("#stIA"),2,-9,9,v=>{A=v;upd();});
+  makeStepper($("#stIB"),5,-9,9,v=>{B=v;upd();});
+  range.addEventListener("input",()=>{C=+range.value;upd();});
+  upd();
+})();
+(function(){
+  const svg=$("#areaSvg"),NS="http://www.w3.org/2000/svg";
+  function el(t,at){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e;}
+  const rects=[],texts=[];
+  for(let i=0;i<4;i++){const r=el("rect",{rx:6,stroke:"var(--bg1)","stroke-width":3});svg.appendChild(r);rects.push(r);}
+  for(let i=0;i<4;i++){const t=el("text",{"text-anchor":"middle","font-size":"16","font-weight":"700"});svg.appendChild(t);texts.push(t);}
+  const sideT=[el("text",{"text-anchor":"middle","font-size":"14"}),el("text",{"text-anchor":"middle","font-size":"14"}),el("text",{"text-anchor":"middle","font-size":"14"}),el("text",{"text-anchor":"middle","font-size":"14"})];
+  sideT.forEach(t=>svg.appendChild(t));
+  const cols=["var(--blue)","var(--violet)","var(--violet)","var(--amber)"];
+  function upd(){
+    const a=+$("#areaA").value,b=+$("#areaB").value;
+    $("#areaAV").textContent=a;$("#areaBV").textContent=b;
+    $("#areaA").style.setProperty("--fill",((a-1)/8*100)+"%");
+    $("#areaB").style.setProperty("--fill",((b-1)/8*100)+"%");
+    const S=300,x0=40,y0=40,sa=S*a/(a+b),sb=S-sa;
+    const geo=[[x0,y0,sa,sa],[x0+sa,y0,sb,sa],[x0,y0+sa,sa,sb],[x0+sa,y0+sa,sb,sb]];
+    const labels=["a²="+(a*a),"ab="+(a*b),"ab="+(a*b),"b²="+(b*b)];
+    geo.forEach((g,i)=>{rects[i].setAttribute("x",g[0]);rects[i].setAttribute("y",g[1]);rects[i].setAttribute("width",g[2]);rects[i].setAttribute("height",g[3]);rects[i].setAttribute("fill",cols[i]);rects[i].setAttribute("fill-opacity","0.75");
+      texts[i].setAttribute("x",g[0]+g[2]/2);texts[i].setAttribute("y",g[1]+g[3]/2+5);
+      texts[i].textContent=(g[2]>62&&g[3]>34)?labels[i]:"";
+      texts[i].setAttribute("font-size",g[2]>110?"16":"13");});
+    sideT[0].setAttribute("x",x0+sa/2);sideT[0].setAttribute("y",y0-10);sideT[0].textContent="a="+a;
+    sideT[1].setAttribute("x",x0+sa+sb/2);sideT[1].setAttribute("y",y0-10);sideT[1].textContent="b="+b;
+    sideT[2].setAttribute("x",x0-16);sideT[2].setAttribute("y",y0+sa/2+4);sideT[2].textContent="a";
+    sideT[3].setAttribute("x",x0-16);sideT[3].setAttribute("y",y0+sa+sb/2+4);sideT[3].textContent="b";
+    $("#areaFormula").innerHTML="("+a+" + "+b+")² = "+a+"² + 2·"+a+"·"+b+" + "+b+"² = "+(a*a)+" + "+(2*a*b)+" + "+(b*b)+" = <b>"+((a+b)*(a+b))+"</b>";
+  }
+  $("#areaA").addEventListener("input",upd);$("#areaB").addEventListener("input",upd);
+  upd();
+})();
+
+/* ================= МАТРЁШКА + КЛАССИФИКАТОР ================= */
+(function(){
+  const INFO={
+    n:["ℕ — натуральные","Числа для счёта предметов: 1, 2, 3, … Замкнуты относительно сложения и умножения. Нуль не входит."],
+    z:["ℤ — целые","Натуральные, противоположные им и нуль. Здесь вычитание выполнимо всегда: a − b ∈ ℤ для любых a, b."],
+    q:["ℚ — рациональные","Все дроби m/n (m целое, n натуральное). Выполнимы +, −, ×, ÷ (кроме деления на 0). Десятичная запись конечная или периодическая."],
+    i:["I — иррациональные","Бесконечные непериодические дроби: π, e, √2, φ… Не представимы как m/n. Дополняют ℚ до сплошной прямой."],
+    r:["ℝ — действительные","ℝ = ℚ ∪ I. Каждая точка числовой прямой — действительное число. Обладают всеми законами из § 1.4."]
+  };
+  const EX={
+    "1":"1 ∈ ℕ — счёт начинается с единицы.","2":"2 ∈ ℕ — натуральное.","7":"7 ∈ ℕ — натуральное.","100":"100 ∈ ℕ — натуральное.",
+    "0":"0 ∈ ℤ, но 0 ∉ ℕ — нуль появился при расширении.","-1":"−1 ∈ ℤ — целое отрицательное.","-5":"−5 ∈ ℤ — противоположно натуральному 5.","-12":"−12 ∈ ℤ — целое отрицательное.",
+    "1/2":"1/2 ∈ ℚ: дробь, не целая. = 0,5.","-3/4":"−3/4 ∈ ℚ = −0,75.","0,(3)":"0,(3) = 1/3 ∈ ℚ — периодическая, значит рациональная!","2,5":"2,5 = 5/2 ∈ ℚ.","22/7":"22/7 ∈ ℚ — рациональное приближение π. Само π иррационально!",
+    "π":"π ∈ I: 3,141592… непериодическая.","e":"e ∈ I: 2,718281… непериодическая.","√2":"√2 ∈ I: 1,414213… — классический пример.","0,101001…":"0,1010010001… ∈ I: закономерность есть, периода нет."
+  };
+  const info=$("#setInfo");
+  $("#setsRoot").addEventListener("click",e=>{
+    const ex=e.target.closest("[data-ex]");
+    const box=e.target.closest("[data-set]");
+    $$("#setsRoot [data-set]").forEach(b=>b.classList.remove("active"));
+    if(ex){const k=ex.dataset.ex;const set=["π","e","√2","0,101001…"].includes(k)?"i":["1/2","-3/4","0,(3)","2,5","22/7"].includes(k)?"q":["0","-1","-5","-12"].includes(k)?"z":"n";
+      const target=$('#setsRoot [data-set="'+set+'"]');if(target)target.classList.add("active");
+      info.innerHTML="<h4>"+esc(k)+"</h4>"+esc(EX[k]||"");AudioFX.play("tick");e.stopPropagation();return;}
+    if(box){box.classList.add("active");const d=INFO[box.dataset.set];info.innerHTML="<h4>"+d[0]+"</h4>"+d[1];AudioFX.play("tick");}
+  });
+})();
+(function(){
+  const DATA=[["−7","z","целое отрицательное"],["0","z","нуль — целое, не натуральное"],["12","n","натуральное"],["3/4","q","дробь m/n"],["0,(3)","q","= 1/3 — периодическая ⇒ рациональная"],["2,5","q","= 5/2"],["√2","i","непериодическая бесконечная"],["π","i","непериодическая бесконечная"]];
+  const host=$("#classify"),score=$("#classifyScore");let done=0;
+  function build(){
+    done=0;score.textContent="0 / "+DATA.length;
+    host.innerHTML=DATA.map((d,i)=>'<div class="cl-chip" data-i="'+i+'"><span class="t">'+esc(d[0])+'</span><span class="opts">'+
+      ["n","z","q","i"].map(s=>'<button type="button" data-s="'+s+'">'+({n:"ℕ",z:"ℤ",q:"ℚ",i:"I"})[s]+"</button>").join("")+"</span></div>").join("");
+  }
+  host.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-s]");if(!btn)return;
+    const chip=btn.closest(".cl-chip");if(chip.classList.contains("done"))return;
+    const d=DATA[+chip.dataset.i];
+    if(btn.dataset.s===d[1]){
+      chip.classList.add("done");
+      const w=document.createElement("span");w.className="why";w.textContent="✓ "+d[2];chip.appendChild(w);
+      done++;score.textContent=done+" / "+DATA.length;AudioFX.play("ok");
+      if(done===DATA.length){toast("Все числа разложены верно!","ok");burst(host,true);AudioFX.play("done");}
+    }else{btn.classList.add("bad");shake(chip);AudioFX.play("bad");setTimeout(()=>btn.classList.remove("bad"),800);}
+  });
+  $("#classifyReset").addEventListener("click",()=>{build();AudioFX.play("click");});
+  build();
+})();
+
+/* ================= ПРОМЕЖУТКИ ================= */
+(function(){
+  const svg=$("#ivSvg"),NS="http://www.w3.org/2000/svg";
+  function el(t,at){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);return e;}
+  const X0=40,X1=760,axY=110;
+  const px=x=>X0+(x+10)*(X1-X0)/20, wxp=p=>(p-X0)/((X1-X0)/20)-10;
+  let mode="seg",a=-2,b=3.5,incA=true,incB=false,dir=1,incR=true,ca=2,delta=1.5;
+  svg.appendChild(el("line",{x1:X0-14,y1:axY,x2:X1+14,y2:axY,stroke:"var(--line2)","stroke-width":1.6}));
+  for(let v=-10;v<=10;v++){
+    svg.appendChild(el("line",{x1:px(v),y1:axY-5,x2:px(v),y2:axY+5,stroke:"var(--line2)","stroke-width":1}));
+    if(v%2===0){const t=el("text",{x:px(v),y:axY+24,"text-anchor":"middle","font-size":"12"});t.textContent=v;svg.appendChild(t);}
+  }
+  const band=el("rect",{y:axY-14,height:28,rx:7,fill:"var(--amber-t)",stroke:"var(--amber-b)","stroke-width":1.5});svg.appendChild(band);
+  const arrow=el("path",{fill:"var(--amber)",d:""});svg.appendChild(arrow);
+  function handle(){
+    const g=el("g",{class:"iv-handle"});
+    const hit=el("circle",{r:20,fill:"transparent",cy:axY});
+    const dot=el("circle",{r:8,cy:axY,"stroke-width":3});
+    const lab=el("text",{y:axY-26,"text-anchor":"middle","font-size":"14","font-weight":"700",fill:"var(--amber)"});
+    g.appendChild(hit);g.appendChild(dot);g.appendChild(lab);svg.appendChild(g);
+    return{g,hit,dot,lab};
+  }
+  const hA=handle(),hB=handle(),hC=handle();
+  const dashL=el("line",{y1:axY-14,y2:axY+14,stroke:"var(--amber)","stroke-dasharray":"4 3","stroke-width":1.5});svg.appendChild(dashL);
+  const dashR=el("line",{y1:axY-14,y2:axY+14,stroke:"var(--amber)","stroke-dasharray":"4 3","stroke-width":1.5});svg.appendChild(dashR);
+  function setDot(h,x,included,label){
+    h.hit.setAttribute("cx",px(x));h.dot.setAttribute("cx",px(x));
+    h.dot.setAttribute("fill",included?"var(--amber)":"var(--bg1)");
+    h.dot.setAttribute("stroke","var(--amber)");
+    h.lab.setAttribute("x",px(x));h.lab.textContent=label!=null?label:fmtN(x);
+  }
+  function upd(){
+    const show=(h,on)=>h.g.style.display=on?"":"none";
+    show(hA,mode!=="delta");show(hB,mode==="seg");show(hC,mode==="delta");
+    arrow.style.display="none";dashL.style.display="none";dashR.style.display="none";
+    let not="",ineq="",len="";
+    if(mode==="seg"){
+      band.setAttribute("x",px(a));band.setAttribute("width",Math.max(0,px(b)-px(a)));band.style.display="";
+      setDot(hA,a,incA);setDot(hB,b,incB);
+      if(a===b&&(!incA||!incB)){not="∅";ineq="пустое множество";len="0";}
+      else if(a===b){not="["+fmtN(a)+"; "+fmtN(a)+"]";ineq="x = "+fmtN(a);len="0";}
+      else{not=(incA?"[":"(")+fmtN(a)+"; "+fmtN(b)+(incB?"]":")");
+        ineq=fmtN(a)+" "+(incA?"≤":"<")+" x "+(incB?"≤":"<")+" "+fmtN(b);len=fmtN(b-a);}
+    }else if(mode==="ray"){
+      const edge=dir>0?X1+8:X0-8;
+      band.setAttribute("x",dir>0?px(a):edge);band.setAttribute("width",Math.abs(edge-px(a)));band.style.display="";
+      setDot(hA,a,incR);
+      arrow.style.display="";
+      arrow.setAttribute("d",dir>0?"M "+(X1+2)+" "+(axY-8)+" L "+(X1+14)+" "+axY+" L "+(X1+2)+" "+(axY+8)+" Z":"M "+(X0-2)+" "+(axY-8)+" L "+(X0-14)+" "+axY+" L "+(X0-2)+" "+(axY+8)+" Z");
+      not=dir>0?(incR?"[":"(")+fmtN(a)+"; +∞)":"(−∞; "+fmtN(a)+(incR?"]":")");
+      ineq=dir>0?"x "+(incR?"≥":">")+" "+fmtN(a):"x "+(incR?"≤":"<")+" "+fmtN(a);
+      len="∞";
+    }else{
+      const l=ca-delta,r=ca+delta;
+      band.setAttribute("x",px(l));band.setAttribute("width",px(r)-px(l));band.style.display="";
+      setDot(hC,ca,true,"a="+fmtN(ca));
+      dashL.style.display="";dashR.style.display="";
+      dashL.setAttribute("x1",px(l));dashL.setAttribute("x2",px(l));
+      dashR.setAttribute("x1",px(r));dashR.setAttribute("x2",px(r));
+      not="("+fmtN(l)+"; "+fmtN(r)+")";ineq=fmtN(l)+" < x < "+fmtN(r);len=fmtN(2*delta);
+    }
+    $("#ivNotation").textContent=not;$("#ivIneq").textContent=ineq;$("#ivLen").textContent=len;
+    $("#ivCtrlSeg").style.display=mode==="seg"?"":"none";
+    $("#ivCtrlRay").style.display=mode==="ray"?"":"none";
+    $("#ivCtrlDelta").style.display=mode==="delta"?"":"none";
+    $("#ivIncA").textContent=incA?"[ левый конец включён":"( левый конец исключён";
+    $("#ivIncA").classList.toggle("on",incA);
+    $("#ivIncB").textContent=incB?"правый конец включён ]":"правый конец исключён )";
+    $("#ivIncB").classList.toggle("on",incB);
+    $("#ivDir").textContent=dir>0?"Направление: вправо → +∞":"Направление: ← −∞ влево";
+    $("#ivIncR").textContent=incR?"[ конец включён":"( конец исключён";
+    $("#ivIncR").classList.toggle("on",incR);
+    $("#ivDeltaVal").textContent=fmtN(delta);
+    $("#ivDelta").style.setProperty("--fill",((delta-0.5)/3.5*100)+"%");
+  }
+  function drag(h,get,set){
+    h.hit.addEventListener("pointerdown",e=>{h.hit.setPointerCapture(e.pointerId);e.preventDefault();});
+    h.hit.addEventListener("pointermove",e=>{
+      if(!h.hit.hasPointerCapture||!h.hit.hasPointerCapture(e.pointerId))return;
+      const r=svg.getBoundingClientRect();
+      let x=Math.round(wxp((e.clientX-r.left)/r.width*800)*2)/2;
+      x=clamp(x,-10,10);set(x);upd();
+    });
+  }
+  drag(hA,()=>a,x=>{if(mode==="seg")a=Math.min(x,b);else a=x;});
+  drag(hB,()=>b,x=>{b=Math.max(x,a);});
+  drag(hC,()=>ca,x=>{ca=clamp(x,-9,9);});
+  $("#ivModes").addEventListener("click",e=>{const b=e.target.closest("[data-ivmode]");if(!b)return;
+    mode=b.dataset.ivmode;$$("#ivModes button").forEach(x=>x.classList.toggle("on",x===b));AudioFX.play("click");upd();});
+  $("#ivIncA").addEventListener("click",()=>{incA=!incA;AudioFX.play("tick");upd();});
+  $("#ivIncB").addEventListener("click",()=>{incB=!incB;AudioFX.play("tick");upd();});
+  $("#ivDir").addEventListener("click",()=>{dir=-dir;AudioFX.play("tick");upd();});
+  $("#ivIncR").addEventListener("click",()=>{incR=!incR;AudioFX.play("tick");upd();});
+  $("#ivDelta").addEventListener("input",()=>{delta=+$("#ivDelta").value;upd();});
+  upd();
+})();
+
+/* ================= ПОГРЕШНОСТИ ================= */
+(function(){
+  const err=$("#errErr");
+  function scale(el,marks,bandv){
+    let vs=marks.map(m=>m.v);if(bandv)vs=vs.concat([bandv[0],bandv[1]]);
+    let lo=Math.min(...vs),hi=Math.max(...vs);
+    if(hi-lo<1e-9){lo-=1;hi+=1;}
+    const pad=(hi-lo)*0.22;lo-=pad;hi+=pad;
+    const P=v=>4+(v-lo)/(hi-lo)*92;
+    let h='<div class="sc-axis"></div>';
+    if(bandv)h+='<div class="sc-band" style="left:'+P(bandv[0])+"%;width:"+(P(bandv[1])-P(bandv[0]))+'%"></div>';
+    marks.forEach((m,i)=>{h+='<div class="sc-mark" style="left:'+P(m.v)+"%;--mc:"+m.c+'"></div><div class="sc-lab'+(i%2?" bot":"")+'" style="left:'+P(m.v)+"%;--mc:"+m.c+'">'+esc(m.l)+"</div>";});
+    if(marks.length===2){const mid=(P(marks[0].v)+P(marks[1].v))/2;h+='<div class="sc-dist" style="left:'+mid+'%">'+esc(marks.dist||"")+"</div>";}
+    el.innerHTML=h;
+  }
+  function updXA(){
+    err.textContent="";
+    const x=parseF($("#errX").value),a=parseF($("#errA").value);
+    if(!x||!a){$("#errOut").innerHTML="";$("#errScale").innerHTML="";err.textContent="Введите x и a: десятичные (0,111) или дроби (1/9, 2/3).";return;}
+    const d=Fr.sub(x,a),ad=Fr.abs(d);
+    let relHtml='<span>не определена (a = 0)</span>',relFr=null;
+    if(!Fr.isZero(a)){relFr=Fr.div(ad,Fr.abs(a));relHtml=disp(Fr.str(relFr))+" <span>≈ "+fmtN(Fr.num(relFr)*100,3)+"%</span>";}
+    $("#errOut").innerHTML=
+      '<div class="kv"><small>Δx = x − a</small><b>'+disp(Fr.str(d))+" <span>≈ "+Fr.approx(d)+"</span></b></div>"+
+      '<div class="kv"><small>|Δx| — абсолютная</small><b>'+disp(Fr.str(ad))+" <span>≈ "+Fr.approx(ad)+"</span></b></div>"+
+      '<div class="kv"><small>δ = |Δx|/|a| — относительная</small><b>'+relHtml+"</b></div>"+
+      '<div class="kv"><small>Границы истинного значения</small><b>x = a + Δx <span>· '+"a−|Δ| ≤ x ≤ a+|Δ|</span></b></div>";
+    scale($("#errScale"),[{v:Fr.num(x),l:"x = "+Fr.approx(x,4),c:"var(--blue)"},{v:Fr.num(a),l:"a = "+Fr.approx(a,4),c:"var(--amber)"}],null);
+    $("#errScale").querySelector(".sc-dist")&&($("#errScale").querySelector(".sc-dist").textContent="|Δx| ≈ "+Fr.approx(ad,5));
+  }
+  function updBND(){
+    err.textContent="";
+    const L=parseF($("#bndL").value),U=parseF($("#bndU").value);
+    if(!L||!U){$("#bndOut").innerHTML="";$("#bndScale").innerHTML="";err.textContent="Введите границы L и U.";return;}
+    if(Fr.cmp(L,U)>0){$("#bndOut").innerHTML="";err.textContent="Должно быть L ≤ U.";return;}
+    const two=Fr.make(2n),a=Fr.div(Fr.add(L,U),two),h=Fr.div(Fr.sub(U,L),two);
+    let relHtml='<span>— (a = 0)</span>';
+    if(!Fr.isZero(a)){const r=Fr.div(h,Fr.abs(a));relHtml=disp(Fr.str(r))+" <span>≈ "+fmtN(Fr.num(r)*100,3)+"%</span>";}
+    $("#bndOut").innerHTML=
+      '<div class="kv"><small>Приближённое a = (L+U)/2</small><b>'+disp(Fr.str(a))+"</b></div>"+
+      '<div class="kv"><small>Граница погрешности h = (U−L)/2</small><b>'+disp(Fr.str(h))+"</b></div>"+
+      '<div class="kv"><small>Запись</small><b>x = '+disp(Fr.str(a))+" ± "+disp(Fr.str(h))+"</b></div>"+
+      '<div class="kv"><small>δ = h/|a|</small><b>'+relHtml+"</b></div>";
+    scale($("#bndScale"),[{v:Fr.num(a),l:"a = "+Fr.approx(a,4),c:"var(--amber)"}],[Fr.num(L),Fr.num(U)]);
+    const sc=$("#bndScale");
+    const lo=Math.min(Fr.num(L),Fr.num(a)),hi=Math.max(Fr.num(U),Fr.num(a));
+    sc.insertAdjacentHTML("beforeend",'<div class="sc-lab bot" style="left:'+(4+((Fr.num(L)-(lo-(hi-lo)*0.22))/((hi-lo)*1.44))*92)+'%;--mc:var(--blue)">L='+Fr.approx(L,3)+'</div><div class="sc-lab bot" style="left:'+(4+((Fr.num(U)-(lo-(hi-lo)*0.22))/((hi-lo)*1.44))*92)+'%;--mc:var(--blue)">U='+Fr.approx(U,3)+"</div>");
+  }
+  ["errX","errA"].forEach(id=>$("#"+id).addEventListener("input",updXA));
+  ["bndL","bndU"].forEach(id=>$("#"+id).addEventListener("input",updBND));
+  $("#errTabs").addEventListener("click",e=>{const b=e.target.closest("[data-errtab]");if(!b)return;
+    $$("#errTabs button").forEach(x=>x.classList.toggle("on",x===b));
+    $("#errTabXA").style.display=b.dataset.errtab==="xa"?"":"none";
+    $("#errTabBND").style.display=b.dataset.errtab==="bnd"?"":"none";AudioFX.play("click");});
+  const pr=[["2/3","0,6"],["2/3","0,66"],["2/3","0,67"],["1/9","0,111"],["197","200"],["1284","1300"],["1284","1280"]];
+  $("#errPresets").innerHTML=pr.map(p=>'<button class="chip" type="button" data-x="'+p[0]+'" data-a="'+p[1]+'">x='+p[0]+", a="+p[1]+"</button>").join("");
+  $("#errPresets").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;$("#errX").value=b.dataset.x;$("#errA").value=b.dataset.a;updXA();AudioFX.play("click");});
+  const bp=[["33","34"],["9,9","10,1"],["0","0,05"]];
+  $("#bndPresets").innerHTML=bp.map(p=>'<button class="chip" type="button" data-l="'+p[0]+'" data-u="'+p[1]+'">'+p[0]+" … "+p[1]+"</button>").join("");
+  $("#bndPresets").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;$("#bndL").value=b.dataset.l;$("#bndU").value=b.dataset.u;updBND();AudioFX.play("click");});
+  updXA();updBND();
+})();
+
+/* ================= АНАЛИЗАТОР ЦИФР ================= */
+(function(){
+  let strict=false;
+  function upd(){
+    const err=$("#digErr");err.textContent="";
+    const aStr=$("#digA").value,d=parseF($("#digDelta").value);
+    const p=parseDecimalParts(aStr);
+    if(!p||!d||Fr.cmp(d,Fr.make(0n))<=0){$("#digTiles").innerHTML="";$("#digSummary").innerHTML="";err.textContent="Введите число a и положительную погрешность Δa (например 0,0097).";return;}
+    const r=analyzeDigits(aStr,d,strict);
+    if(!r||r.none){$("#digTiles").innerHTML='<span style="color:var(--muted)">В числе нет значащих цифр.</span>';$("#digSummary").innerHTML="";return;}
+    let h="",di=0;
+    r.tiles.forEach((t,i)=>{
+      if(i===r.commaAfter&&r.commaAfter<r.tiles.length)h+='<div class="digit comma"><span class="dch">,</span><small>&nbsp;</small></div>';
+      const cls=!t.sig?"ns":t.ok?"ok":t.doubt?"doubt":"bad";
+      const pl=PLACE_NAMES[t.exp]||("10^"+t.exp);
+      h+='<div class="digit '+cls+'"><span class="dch">'+t.ch+"</span><small>"+esc(pl)+"</small></div>";di++;
+    });
+    $("#digTiles").innerHTML=h;
+    $("#digSummary").innerHTML=
+      '<div class="kv"><small>Значащих цифр</small><b>'+r.sigCount+"</b></div>"+
+      '<div class="kv"><small>Верных ('+(strict?"строгий":"широкий")+" смысл)</small><b>"+r.okCount+"</b></div>"+
+      '<div class="kv"><small>Порог для разряда 10ᵏ</small><b>'+(strict?"½·10ᵏ":"10ᵏ")+"</b></div>";
+    if(r.intTrail)err.textContent="Примечание: нули в конце целой части считаются незначащими (не выражают верные знаки без указания точности).";
+  }
+  $("#digA").addEventListener("input",upd);$("#digDelta").addEventListener("input",upd);
+  $("#digModes").addEventListener("click",e=>{const b=e.target.closest("[data-digmode]");if(!b)return;
+    strict=b.dataset.digmode==="strict";$$("#digModes button").forEach(x=>x.classList.toggle("on",x===b));AudioFX.play("click");upd();});
+  const pr=[["2,91385","0,0097"],["6,328","0,0007"],["3,142","0,00041"],["16,784","0,001"],["100,700","0,001"],["0,2409","0,0001"],["1300","16"]];
+  $("#digPresets").innerHTML=pr.map(p=>'<button class="chip" type="button" data-a="'+p[0]+'" data-d="'+p[1]+'">'+p[0]+" ± "+p[1]+"</button>").join("");
+  $("#digPresets").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;$("#digA").value=b.dataset.a;$("#digDelta").value=b.dataset.d;upd();AudioFX.play("click");});
+  upd();
+})();
+
+/* ================= ОКРУГЛЕНИЕ ================= */
+(function(){
+  const RULE_TXT={0:"Без округления",1:"Правило 1",2:"Правило 2",3:"Правило 3 · к чётному"};
+  function upd(){
+    const err=$("#rndErr");err.textContent="";
+    const raw=$("#rndNum").value,k=+$("#rndPlace").value;
+    const r=roundStrict(raw,k);
+    if(!r){$("#rndDigits").innerHTML="";$("#rndResult").textContent="…";$("#rndRule").textContent="";$("#rndExpl").textContent="";$("#rndSchool").innerHTML="";$("#rndDelta").innerHTML="";$("#rndBefore").textContent="";err.textContent="Введите число, например 74,25 или −2,675 (до 12 цифр).";return;}
+    const p=r.parts;
+    const origDigits=p.int+p.frac;
+    const c0=clamp(p.int.length+k,0,origDigits.length);
+    let h="",di=0;
+    if(p.neg)h+='<span class="rc">−</span>';
+    for(let i=0;i<p.int.length;i++){h+=dig(origDigits[di],di,c0);di++;}
+    if(p.frac.length){h+='<span class="rc">,</span>';for(let i=0;i<p.frac.length;i++){h+=dig(origDigits[di],di,c0);di++;}}
+    function dig(ch,idx,cut){const cls=idx<cut?"k":idx===cut?"d1":"d";return '<span class="rd '+cls+'">'+ch+"</span>";}
+    $("#rndDigits").innerHTML=h;
+    $("#rndBefore").textContent=disp(raw.trim());
+    $("#rndResult").textContent=disp(r.out);
+    $("#rndRule").textContent=RULE_TXT[r.rule];
+    let ex="";
+    if(r.zeroCase)ex="Число меньше половины единицы целевого разряда — округляется к нулю.";
+    else if(r.rule===0)ex="Отбрасывать нечего (или отбрасываются только нули) — число не меняется, запись дополняется нулями до нужного разряда.";
+    else if(r.rule===1)ex=r.d1==="5"?"Первая отбрасываемая цифра 5, а за ней есть значащие цифры → последняя сохраняемая увеличивается на 1.":"Первая отбрасываемая цифра "+r.d1+" > 5 → последняя сохраняемая увеличивается на 1.";
+    else if(r.rule===2)ex="Первая отбрасываемая цифра "+r.d1+" < 5 → последняя сохраняемая остаётся без изменения.";
+    else ex="Отбрасывается ровно 5, значащих цифр за ней нет. Сохраняемая цифра "+r.lastKept+" — "+((+r.lastKept)%2?"нечётная, увеличиваем до чётной":"чётная, оставляем")+".";
+    $("#rndExpl").textContent=ex;
+    if(r.school!==r.out){
+      $("#rndSchool").innerHTML='<div class="co warn"><svg class="ic"><use href="#i-warn"/></svg><div><b>Ловушка!</b> По упрощённому «школьному» правилу было бы <b class="mono">'+disp(r.school)+"</b>, но строгое правило даёт <b class='mono'>"+disp(r.out)+"</b>. В задачах курса — только строгие правила.</div></div>";
+    }else $("#rndSchool").innerHTML="";
+    $("#rndDelta").innerHTML="<span class='row'>Погрешность округления: Δокр = |x − x₁| = <b>"+disp(Fr.str(r.delta))+"</b> ≈ "+Fr.approx(r.delta)+"</span>";
+  }
+  $("#rndNum").addEventListener("input",upd);$("#rndPlace").addEventListener("change",upd);
+  const pr=[["74,28","1"],["74,253","1"],["74,24","1"],["74,25","1"],["74,35","1"],["2,675","2"],["2,665","2"],["99,95","1"],["1284","-2"],["197","-2"],["1284","-1"],["2,5","0"],["3,5","0"]];
+  $("#rndPresets").innerHTML=pr.map(p=>'<button class="chip" type="button" data-v="'+p[0]+'" data-k="'+p[1]+'">'+p[0]+" → "+({"3":"0,001","2":"0,01","1":"0,1","0":"1","-1":"10","-2":"100","-3":"1000"})[p[1]]+"</button>").join("");
+  $("#rndPresets").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#rndNum").value=b.dataset.v;$("#rndPlace").value=b.dataset.k;upd();AudioFX.play("click");});
+  upd();
+})();
+
+/* ================= ТРЕНАЖЁР ================= */
+const TR_TOPICS={sets:"Числа и множества",frac:"Дроби и периоды",err:"Погрешности",digits:"Значащие и верные цифры",round:"Округление",iv:"Промежутки",laws:"Законы и ФСУ"};
+function gSets(diff){
+  const base=[["12","n","натуральное — счёт предметов"],["−7","z","целое отрицательное"],["0","z","нуль не входит в ℕ"],["3/4","q","дробь m/n"],["2,5","q","= 5/2"],["√2","i","непериодическая"],["π","i","непериодическая"]];
+  const hard=[["√9","n","√9 = 3 — натуральное!"],["−√16","z","−√16 = −4 — целое"],["0,(3)","q","периодическая = 1/3"],["22/7","q","рациональное приближение π, но не π"],["4,(0)","n","4,(0) = 4 — натуральное"],["0,1010010001…","i","закономерность есть, периода нет"],["−15/3","z","= −5 — целое"],["e","i","непериодическая"]];
+  const pool=diff==="base"?base:diff==="mid"?base.concat(hard.slice(0,4)):base.concat(hard);
+  const d=pick(pool);
+  const names={n:"ℕ — натуральные",z:"ℤ — целые",q:"ℚ — рациональные",i:"I — иррациональные"};
+  const keys=["n","z","q","i"];
+  return{topic:"sets",kind:"choice",q:"Укажите <b>наименьшее</b> множество, которому принадлежит число <span class='fmi'>"+esc(d[0])+"</span>.",
+    options:keys.map(k=>names[k]),correct:keys.indexOf(d[1]),
+    hint:"ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Сначала проверьте: не упрощается ли число? Периодическая дробь — рациональная.",
+    sol:"<b>"+esc(d[0])+"</b> принадлежит "+names[d[1]]+". "+d[2]+".",key:"sets"+d[0]};
+}
+function gPeriodic(diff){
+  let s;
+  if(diff==="base")s="0,("+ri(1,8)+")";
+  else if(diff==="mid"){const t=ri(0,2);s=t===0?"0,("+ri(10,98)+")":t===1?"0,"+ri(1,9)+"("+ri(1,9)+")":ri(1,5)+",("+ri(10,98)+")";}
+  else{const t=ri(0,3);s=t===0?"0,"+ri(1,9)+"("+ri(10,98)+")":t===1?ri(1,9)+","+ri(10,99)+"("+ri(10,98)+")":t===2?"0,"+ri(1,9)+"(9)":ri(1,9)+",("+ri(100,998)+")";}
+  const r=parsePeriodic(s);
+  const steps=[];
+  if(r.kind==="pure")steps.push("Чистый период: "+r.p+"/"+("9".repeat(r.p.length))+" → сокращаем → <b>"+disp(Fr.str(r.fr))+"</b>");
+  else if(r.kind==="mixed"){steps.push("До второго периода: "+r.A+"; до первого: "+r.B);steps.push("Числитель: "+r.A+" − "+r.B+" = "+(BigInt(r.A)-BigInt(r.B)));steps.push("Знаменатель: "+("9".repeat(r.p.length))+("0".repeat(r.f.length)));steps.push("Сокращаем → <b>"+disp(Fr.str(r.fr))+"</b>");}
+  if(r.p&&/^9+$/.test(r.p))steps.push("Период 9 — исключение: дробь равна конечной!");
+  return{topic:"frac",kind:"frac",q:"Переведите периодическую дробь <span class='fmi'>"+esc(s)+"</span> в обыкновенную (любую равную дробь).",
+    frac:r.fr,hint:r.kind==="pure"?"Период — в числитель, девятки по числу цифр периода — в знаменатель.":"(число до второго периода − число до первого) / (девятки по периоду + нули по цифрам до периода).",
+    sol:steps.map(x=>"<span class='row'>"+x+"</span>").join(""),answerText:disp(Fr.str(r.fr)),key:"per"+s};
+}
+function gFrac2Dec(diff){
+  const ns=diff==="base"?[3,9,11,8,20,25]:[3,6,7,9,11,12,15,20,25,8,40,37];
+  const n=pick(ns),m=ri(1,n-1);
+  const e=decimalExpansion(m,n),correct=expStr(e);
+  const set=new Set([correct]),opts=[correct];
+  const push=s=>{if(s&&!set.has(s)){set.add(s);opts.push(s);}};
+  if(e.per){
+    const arr=e.per.split("");const i=ri(0,arr.length-1);arr[i]=String((+arr[i]+ri(1,8))%10);
+    push(expStr(Object.assign({},e,{per:arr.join("")})));
+    let dWrong=ri(0,9);while(String(dWrong)===e.per[0])dWrong=ri(0,9);
+    push((e.neg?"−":"")+e.ip+","+e.pre+dWrong+"("+e.per+")");
+    push((e.neg?"−":"")+e.ip+","+(e.pre+e.per).slice(0,Math.max(2,e.pre.length+1)));
+  }else{
+    const digs=e.pre,arr=digs.split("");const i=arr.length-1;arr[i]=String((+arr[i]+ri(1,8))%10);
+    push((e.neg?"−":"")+e.ip+","+arr.join(""));
+    push(correct+"(3)");
+    if(digs.length>1)push((e.neg?"−":"")+e.ip+","+digs.slice(0,-1));
+  }
+  let guard=0;
+  while(opts.length<4&&guard++<30){
+    const base=opts[0];const mm=base.match(/\d/);
+    if(mm){const idx=base.indexOf(mm[0]);const nd=String((+mm[0]+ri(1,8))%10);push(base.slice(0,idx)+nd+base.slice(idx+1));}
+  }
+  const shuffled=shuffle(opts.slice(0,4));
+  return{topic:"frac",kind:"choice",q:"Выберите верную десятичную запись дроби "+fracHtml(m,n)+".",
+    options:shuffled,correct:shuffled.indexOf(correct),
+    hint:"Сократите дробь и посмотрите на знаменатель: только 2 и 5 → конечная; иначе периодическая. Делите столбиком до повторения остатка.",
+    sol:"Деление столбиком: "+m+"/"+n+" = <b>"+esc(correct)+"</b>. Знаменатель после сокращения "+e.nR+" = "+(e.nR===1?"1":factorize(e.nR))+(e.finite?" — только 2 и 5, запись конечная.":" — есть другие множители, запись периодическая."),key:"f2d"+m+"/"+n};
+}
+function gAbsErr(diff){
+  const x=ri(1,99)+","+ri(0,9)+""+ri(0,9)+""+ri(1,9);
+  const k=diff==="base"?1:ri(1,2);
+  const r=roundStrict(x,k);
+  const xf=parseF(x),af=parseF(r.school),d=Fr.abs(Fr.sub(xf,af));
+  return{topic:"err",kind:"num",q:"Точное значение <span class='fmi'>x = "+x+"</span>, приближённое <span class='fmi'>a = "+disp(r.school)+"</span>. Найдите <b>абсолютную погрешность</b> |Δx|.",
+    answer:Fr.num(d),answerText:Fr.approx(d),suffix:"",
+    hint:"|Δx| = |x − a|. Ответ — положительное число.",
+    sol:"<span class='row'>Δx = x − a = "+x.replace(",",".")+" − "+r.school.replace(",",".")+" = "+Fr.approx(Fr.sub(xf,af))+"</span><span class='row'>|Δx| = <b>"+Fr.approx(d)+"</b></span>",key:"abs"+x+k};
+}
+function gRelErr(diff){
+  const a=pick(diff==="base"?[100,200,500,1000,2000,5000]:[50,200,250,400,500,1000,2000,2500,4000,5000,10000]);
+  const pct=pick(diff==="exam"?[0.5,1,1.5,2,2.5,4,5]:[1,2,4,5]);
+  const d=a*pct/100;
+  return{topic:"err",kind:"num",q:"Приближённое значение <span class='fmi'>a = "+a+"</span>, абсолютная погрешность <span class='fmi'>|Δx| = "+fmtN(d)+"</span>. Найдите <b>относительную погрешность δ в процентах</b>.",
+    answer:pct,answerText:fmtN(pct)+"%",suffix:"%",
+    hint:"δ = |Δx|/|a|, затем умножьте на 100%.",
+    sol:"<span class='row'>δ = "+fmtN(d)+"/"+a+" = "+fmtN(d/a)+" = <b>"+fmtN(pct)+"%</b></span>",key:"rel"+a+pct};
+}
+function gRound(diff){
+  let k,pattern;
+  if(diff==="base"){k=ri(1,2);pattern=pick(["lt","gt"]);}
+  else if(diff==="mid"){k=ri(0,2);pattern=pick(["lt","gt","half","tail"]);}
+  else{k=pick([-2,-1,0,1,2]);pattern=pick(["lt","gt","half","tail","half"]);}
+  const mkDrop=len=>{
+    if(pattern==="half")return "5"+"0".repeat(len-1);
+    if(pattern==="tail")return len>=2?"5"+ri(1,9)+"0".repeat(len-2):"5"+ri(1,9);
+    const d1=pattern==="lt"?ri(1,4):ri(6,9);
+    let s=String(d1);for(let i=1;i<len;i++)s+=ri(0,9);return s;
+  };
+  let num;
+  if(k<0){const t=-k;const len=pattern==="tail"?Math.max(2,t):t;
+    if(len>t){num=String(ri(1,99))+mkDrop(len);}else num=String(ri(1,99))+mkDrop(t);
+    k=-t;
+  }else{
+    const kept=k>0?Array.from({length:k},()=>ri(0,9)).join(""):"";
+    const dropLen=pattern==="tail"?ri(2,3):pattern==="half"?1:ri(1,2);
+    num=String(ri(1,999))+","+kept+mkDrop(dropLen);
+  }
+  const r=roundStrict(num,k);
+  const placeName={3:"тысячных",2:"сотых",1:"десятых",0:"единиц","-1":"десятков","-2":"сотен"}[k];
+  const ruleTxt={0:"отбрасывать нечего",1:"правило 1",2:"правило 2",3:"правило 3 (к чётному)"}[r.rule];
+  let sol="<span class='row'>Первая отбрасываемая цифра: "+(r.d1||"—")+(r.restSig?", за ней есть значащие":"")+" → "+ruleTxt+"</span><span class='row'>"+num+" → <b>"+disp(r.out)+"</b></span>";
+  if(r.school!==r.out)sol+="<span class='row' style='color:var(--amber)'>«Школьное» правило дало бы "+disp(r.school)+" — здесь строгое!</span>";
+  return{topic:"round",kind:"num",q:"Округлите <span class='fmi'>"+num+"</span> до <b>"+placeName+"</b> по <b>строгим правилам</b>.",
+    answer:Fr.num(parseF(r.out)),answerText:disp(r.out),suffix:"",
+    hint:"Ровно 5 без значащих цифр за ней → к чётному. 5 со значащими за ней или больше 5 → вверх. Меньше 5 → без изменений.",
+    sol,key:"rnd"+num+k};
+}
+function gSig(diff){
+  let s,intMode=false;
+  if(diff==="exam"&&Math.random()<0.35){intMode=true;s=String(ri(1,9))+ri(0,9)+ri(1,9)+"0".repeat(ri(1,2));}
+  else{
+    const lead=ri(0,3),coreLen=ri(2,4),trail=ri(0,2);
+    let core=String(ri(1,9));for(let i=1;i<coreLen;i++)core+=ri(0,9);
+    if(core.endsWith("0")&&trail===0)core=core.slice(0,-1)+ri(1,9);
+    s="0,"+"0".repeat(lead)+core+"0".repeat(trail);
+  }
+  const r=analyzeDigits(s,Fr.make(1n,10n**12n),false);
+  return{topic:"digits",kind:"num",q:"Сколько <b>значащих цифр</b> в записи числа <span class='fmi'>"+s+"</span>?"+(intMode?" <small style='color:var(--muted)'>(нули в конце целой части не выражают верные знаки)</small>":""),
+    answer:r.sigCount,answerText:String(r.sigCount),suffix:"цифр",
+    hint:"Значащие: ненулевые + нули между ними + нули в конце дробной части. Ведущие нули — нет.",
+    sol:"Значащие цифры: "+r.tiles.filter(t=>t.sig).map(t=>t.ch).join(", ")+" → <b>"+r.sigCount+"</b>."+(intMode?" Нули в конце целой части — незначащие.":""),key:"sig"+s};
+}
+function gCorrect(diff){
+  const L=ri(4,6);let frac="";for(let i=0;i<L;i++)frac+=ri(0,9);
+  const a=ri(1,9)+","+frac;
+  const j=ri(1,L);
+  const strictAsk=diff==="exam"&&Math.random()<0.5;
+  const dStr="0,"+"0".repeat(j-1)+(strictAsk?"7":"15");
+  const d=parseF(dStr);
+  const r=analyzeDigits(a,d,strictAsk);
+  const rows=r.tiles.filter(t=>t.sig).map(t=>"цифра "+t.ch+" (разряд "+(PLACE_NAMES[t.exp]||t.exp)+"): "+(t.ok?"верна ✓":"неверна ✗")).join("</span><span class='row'>");
+  return{topic:"digits",kind:"num",q:"Число <span class='fmi'>a = "+a+"</span> имеет абсолютную погрешность <span class='fmi'>Δa = "+dStr+"</span>. Сколько цифр <b>верны в "+(strictAsk?"строгом":"широком")+" смысле</b>?",
+    answer:r.okCount,answerText:String(r.okCount),suffix:"цифр",
+    hint:strictAsk?"Строгий смысл: Δ ≤ ½ единицы разряда цифры.":"Широкий смысл: Δ ≤ единицы разряда цифры. Идите слева направо, пока разряды не станут меньше Δ.",
+    sol:"<span class='row'>"+rows+"</span><span class='row'>Верных: <b>"+r.okCount+"</b> ("+(strictAsk?"порог ½·10ᵏ":"порог 10ᵏ")+")</span>",key:"cor"+a+dStr+strictAsk};
+}
+function gInterval(diff){
+  const half=Math.random()<0.4;
+  const a=half?ri(-16,8)/2:ri(-9,4);
+  const b=a+(half?ri(1,10)/2:ri(1,9));
+  const ia=Math.random()<0.5,ib=Math.random()<0.5;
+  const not=(ia?"[":"(")+fmtN(a)+"; "+fmtN(b)+(ib?"]":")");
+  const ineq=fmtN(a)+" "+(ia?"≤":"<")+" x "+(ib?"≤":"<")+" "+fmtN(b);
+  if(diff==="exam"&&Math.random()<0.4){
+    const c=ri(-5,5),dd=pick([0.5,1,1.5,2]);
+    const corr="("+fmtN(c-dd)+"; "+fmtN(c+dd)+")";
+    const opts=shuffle([corr,"["+fmtN(c-dd)+"; "+fmtN(c+dd)+"]","("+fmtN(c-dd)+"; "+fmtN(c+dd)+"]","("+fmtN(c)+"; "+fmtN(c+2*dd)+")"]);
+    return{topic:"iv",kind:"choice",q:"Запишите промежутком <b>δ-окрестность</b> точки a = "+c+" радиуса δ = "+fmtN(dd)+".",
+      options:opts,correct:opts.indexOf(corr),hint:"δ-окрестность — интервал (a−δ; a+δ), концы исключены.",
+      sol:"(a−δ; a+δ) = ("+c+"−"+fmtN(dd)+"; "+c+"+"+fmtN(dd)+") = <b>"+corr+"</b>. Длина 2δ = "+fmtN(2*dd)+".",key:"ivd"+c+dd};
+  }
+  const variants=[not,
+    (ia?"(":"[")+fmtN(a)+"; "+fmtN(b)+(ib?")":"]"),
+    "["+fmtN(a)+"; "+fmtN(b)+"]",
+    "("+fmtN(a)+"; "+fmtN(b)+")"];
+  const uniq=[];variants.forEach(v=>{if(!uniq.includes(v))uniq.push(v);});
+  while(uniq.length<4)uniq.push("["+fmtN(a)+"; "+fmtN(b)+")");
+  const opts=shuffle(uniq.slice(0,4));
+  const reverse=Math.random()<0.5;
+  if(reverse){
+    const ineqs=[ineq,fmtN(a)+" "+(ia?"<":"≤")+" x "+(ib?"<":"≤")+" "+fmtN(b),fmtN(a)+" ≤ x ≤ "+fmtN(b),fmtN(a)+" < x < "+fmtN(b)];
+    const u2=[];ineqs.forEach(v=>{if(!u2.includes(v))u2.push(v);});
+    while(u2.length<4)u2.push(fmtN(a)+" ≤ x < "+fmtN(b));
+    const o2=shuffle(u2.slice(0,4));
+    return{topic:"iv",kind:"choice",q:"Промежуток <span class='fmi'>"+esc(not)+"</span> задаётся неравенством…",
+      options:o2,correct:o2.indexOf(ineq),hint:"Квадратная скобка — конец включён (≤), круглая — исключён (<).",
+      sol:not+" ⇔ <b>"+ineq+"</b>. Длина промежутка: "+fmtN(b)+" − "+fmtN(a)+" = "+fmtN(b-a)+".",key:"ivr"+not};
+  }
+  return{topic:"iv",kind:"choice",q:"Запишите промежутком множество решений: <span class='fmi'>"+esc(ineq)+"</span>.",
+    options:opts,correct:opts.indexOf(not),hint:"≤ → квадратная скобка, < → круглая.",
+    sol:ineq+" ⇔ <b>"+esc(not)+"</b>. Длина: "+fmtN(b-a)+".",key:"iv"+not};
+}
+function gLaws(diff){
+  if(diff==="base"||Math.random()<0.4){
+    const inst=[["7 · (3 + 5) = 7·3 + 7·5","Распределительный"],["12 + 9 = 9 + 12","Переместительный (сложение)"],["(4 · 5) · 3 = 4 · (5 · 3)","Сочетательный (умножение)"],["a² − b² = (a−b)(a+b)","ФСУ: разность квадратов"],["(x + 5)² = x² + 10x + 25","ФСУ: квадрат суммы"],["(2 + 7) + 4 = 2 + (7 + 4)","Сочетательный (сложение)"]];
+    const d=pick(inst);
+    const all=["Распределительный","Переместительный (сложение)","Сочетательный (умножение)","Сочетательный (сложение)","ФСУ: разность квадратов","ФСУ: квадрат суммы"];
+    const opts=shuffle([d[1]].concat(shuffle(all.filter(x=>x!==d[1])).slice(0,3)));
+    return{topic:"laws",kind:"choice",q:"Какой закон иллюстрирует равенство <span class='fmi'>"+esc(d[0])+"</span>?",
+      options:opts,correct:opts.indexOf(d[1]),hint:"Переместительный — порядок; сочетательный — группировка скобок; распределительный — умножение на сумму.",
+      sol:"Это <b>"+d[1]+"</b> закон.",key:"law"+d[0]};
+  }
+  const d=ri(1,diff==="exam"?9:5),sign=Math.random()<0.5?1:-1,n=100+sign*d;
+  if(diff==="exam"&&Math.random()<0.4){
+    const ans=10000-d*d;
+    return{topic:"laws",kind:"num",q:"Вычислите устно через ФСУ: <span class='fmi'>"+(100+d)+" · "+(100-d)+"</span>",
+      answer:ans,answerText:String(ans),suffix:"",hint:"(a+b)(a−b) = a² − b².",
+      sol:"<span class='row'>("+"100+"+d+")("+"100−"+d+") = 100² − "+d+"² = 10000 − "+(d*d)+" = <b>"+ans+"</b></span>",key:"lawp"+d};
+  }
+  const ans=n*n;
+  return{topic:"laws",kind:"num",q:"Вычислите через формулу квадрата суммы/разности: <span class='fmi'>"+n+"²</span>",
+    answer:ans,answerText:String(ans),suffix:"",hint:n+" = 100 "+(sign>0?"+":"−")+" "+d+". Используйте (a±b)² = a² ± 2ab + b².",
+    sol:"<span class='row'>"+n+"² = (100 "+(sign>0?"+":"−")+" "+d+")² = 10000 "+(sign>0?"+":"−")+" "+(200*d)+" + "+(d*d)+" = <b>"+ans+"</b></span>",key:"lawsq"+n};
+}
+const GENS={sets:[gSets],frac:[gPeriodic,gFrac2Dec],err:[gAbsErr,gRelErr],digits:[gSig,gCorrect],round:[gRound],iv:[gInterval],laws:[gLaws]};
+const CAT_LIST=[["all","Все темы"],["sets","Множества"],["frac","Дроби"],["err","Погрешности"],["digits","Цифры"],["round","Округление"],["iv","Промежутки"],["laws","Законы"]];
+(function(){
+  let cat="all",diff="base",task=null,answered=false,lastKey="";
+  const cats=$("#trCats");
+  cats.innerHTML=CAT_LIST.map(c=>'<button class="chip'+(c[0]==="all"?" on":"")+'" type="button" data-cat="'+c[0]+'">'+c[1]+"</button>").join("");
+  cats.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;$$("#trCats .chip").forEach(x=>x.classList.toggle("on",x===b));AudioFX.play("click");next();});
+  $("#trDiff").addEventListener("click",e=>{const b=e.target.closest("[data-diff]");if(!b)return;diff=b.dataset.diff;$$("#trDiff button").forEach(x=>x.classList.toggle("on",x===b));AudioFX.play("click");next();});
+  function renderStats(){
+    const t=state.tr;
+    $("#stTotal").textContent=t.total;
+    $("#stAcc").textContent=t.total?Math.round(t.correct/t.total*100)+"%":"—";
+    $("#stStreak").textContent=t.streak;
+    $("#stBest").textContent=t.best;
+    $("#stStreakCard").classList.toggle("hot",t.streak>=3);
+    renderProgress();
+  }
+  function gen(){
+    const keys=cat==="all"?Object.keys(GENS):[cat];
+    let g,k,tries=0;
+    do{const tk=pick(keys);g=pick(GENS[tk]);k=g(diff);tries++;}while(k.key===lastKey&&tries<6);
+    lastKey=k.key;return k;
+  }
+  function next(){
+    task=gen();answered=false;
+    $("#trTopic").textContent=TR_TOPICS[task.topic];
+    $("#trDiffBadge").textContent={base:"База",mid:"Уверенный",exam:"Экзамен"}[diff];
+    $("#trQ").innerHTML=task.q;
+    const A=$("#trA");
+    if(task.kind==="choice"){
+      A.innerHTML='<div class="opt-grid">'+task.options.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'"><i>'+String.fromCharCode(65+i)+"</i><span>"+esc(o)+"</span></button>").join("")+"</div>";
+      A.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>grade(+b.dataset.i,b)));
+      $("#trCheck").style.display="none";
+    }else if(task.kind==="frac"){
+      A.innerHTML='<div class="tr-input-row"><span class="tr-frac"><input class="inp" id="trNum" inputmode="numeric" placeholder="числитель" autocomplete="off"><span class="bar"></span><input class="inp" id="trDen" inputmode="numeric" placeholder="знаменатель" autocomplete="off"></span><span class="tr-suffix">— любая равная дробь подойдёт</span></div>';
+      $("#trCheck").style.display="";
+      ["trNum","trDen"].forEach(id=>$("#"+id).addEventListener("keydown",e=>{if(e.key==="Enter")$("#trCheck").click();}));
+      setTimeout(()=>{const f=$("#trNum");if(f)f.focus();},60);
+    }else{
+      A.innerHTML='<div class="tr-input-row"><input class="inp" id="trVal" inputmode="decimal" placeholder="ответ" autocomplete="off">'+(task.suffix?'<span class="tr-suffix">'+esc(task.suffix)+"</span>":"")+"</div>";
+      $("#trCheck").style.display="";
+      $("#trVal").addEventListener("keydown",e=>{if(e.key==="Enter"){answered?next():$("#trCheck").click();}});
+      setTimeout(()=>{const f=$("#trVal");if(f)f.focus();},60);
+    }
+    $("#trFb").className="fb";$("#trFb").innerHTML="";
+    $("#trHint").classList.remove("show");$("#trSol").classList.remove("show");
+    $("#trSolBtn").style.display="none";
+    $("#trHintBtn").disabled=false;
+    $("#trNext").classList.remove("pulse","pri");
+  }
+  function grade(idx,btn){
+    if(answered)return;answered=true;
+    let ok=false,correctText="";
+    if(task.kind==="choice"){
+      ok=idx===task.correct;correctText=task.options[task.correct];
+      $$("#trA .opt").forEach((b,i)=>{b.disabled=true;b.classList.toggle("correct",i===task.correct);b.classList.toggle("dim",i!==task.correct&&i!==idx);if(i===idx&&!ok)b.classList.add("wrong");});
+    }else if(task.kind==="frac"){
+      const n=$("#trNum").value.trim(),d=$("#trDen").value.trim();
+      const f=parseF(n+"/"+d);
+      ok=!!f&&Fr.eq(f,task.frac);correctText=task.answerText;
+      $("#trNum").disabled=true;$("#trDen").disabled=true;
+    }else{
+      const f=parseF($("#trVal").value);
+      ok=!!f&&Math.abs(Fr.num(f)-task.answer)<1e-6;correctText=task.answerText;
+      $("#trVal").disabled=true;
+    }
+    state.tr.total++;
+    if(ok){state.tr.correct++;state.tr.streak++;state.tr.best=Math.max(state.tr.best,state.tr.streak);}
+    else state.tr.streak=0;
+    save();renderStats();
+    const fb=$("#trFb");
+    fb.className="fb show "+(ok?"ok":"bad");
+    fb.innerHTML='<svg class="ic"><use href="#i-'+(ok?"check":"x")+'"/></svg><div>'+(ok?"<b>Верно!</b> Серия: "+state.tr.streak+" 🔥":"<b>Неверно.</b> Правильный ответ: <span class='mono'>"+esc(correctText)+"</span>")+"</div>";
+    $("#trSolBtn").style.display="";
+    $("#trSolBody").innerHTML='<div class="steps">'+task.sol+"</div>";
+    $("#trHintBtn").disabled=true;
+    $("#trCheck").style.display="none";
+    $("#trNext").classList.add("pulse");
+    if(ok){AudioFX.play("ok");burst(fb,state.tr.streak%5===0);if(state.tr.streak>0&&state.tr.streak%5===0){toast("Серия "+state.tr.streak+"! Так держать 🔥","ok");AudioFX.play("done");}}
+    else{AudioFX.play("bad");shake($("#trTask"));$("#trSol").classList.add("show");}
+  }
+  $("#trCheck").addEventListener("click",()=>{if(!answered&&task.kind!=="choice")grade();});
+  $("#trHintBtn").addEventListener("click",()=>{const h=$("#trHint");$("#trHintBody").textContent=task.hint;h.classList.toggle("show");AudioFX.play("click");});
+  $("#trSolBtn").addEventListener("click",()=>{$("#trSol").classList.toggle("show");AudioFX.play("click");});
+  $("#trNext").addEventListener("click",()=>{AudioFX.play("click");next();});
+  let resetArm=false,resetTimer=null;
+  $("#trReset").addEventListener("click",function(){
+    if(!resetArm){resetArm=true;this.innerHTML='<svg class="ic"><use href="#i-warn"/></svg>Точно сбросить?';this.style.color="var(--red)";
+      resetTimer=setTimeout(()=>{resetArm=false;this.innerHTML='<svg class="ic"><use href="#i-refresh"/></svg>Сбросить статистику';this.style.color="";},2500);return;}
+    clearTimeout(resetTimer);resetArm=false;
+    this.innerHTML='<svg class="ic"><use href="#i-refresh"/></svg>Сбросить статистику';this.style.color="";
+    state.tr={total:0,correct:0,streak:0,best:0};save();renderStats();toast("Статистика тренажёра сброшена","warn");
+  });
+  renderStats();next();
+})();
+
+/* ================= ШПАРГАЛКА ================= */
+$("#cheatGrid").innerHTML=[
+  ["Множества","ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ; ℝ = ℚ ∪ I","0 ∈ ℤ, но 0 ∉ ℕ; π, e, √2 ∈ I"],
+  ["Равенство дробей","a/b = c/d ⇔ ad = bc","3/7 = 9/21: 3·21 = 7·9 = 63"],
+  ["Конечная десятичная","знаменатель = 2ᵃ·5ᵇ","7/10 = 0,7; 5/8 = 0,625"],
+  ["Чистый период","0,(p) = p / 99…9","0,(6) = 6/9 = 2/3"],
+  ["Смешанный период","(до 2-го − до 1-го) / 9…90…0","0,5(3) = 48/90 = 8/15"],
+  ["Погрешности","Δx = x − a; δ = |Δx|/|a|","197→200: δ = 3/200 = 1,5%"],
+  ["Границы","x = a ± h; a=(L+U)/2, h=(U−L)/2","33…34 → x = 33,5 ± 0,5"],
+  ["Верная цифра","широко: Δ ≤ 10ᵏ; строго: Δ ≤ ½·10ᵏ","2,91385 при Δ=0,0097: верны 2,9,1"],
+  ["Значащие цифры","ненулевые + нули между и в конце","100,700 → 6 значащих"],
+  ["Округление: ровно 5","к чётному, если за 5 нет значащих","74,25→74,2; 74,35→74,4"],
+  ["Неравенства","c<0 ⇒ знак переворачивается","a<b ⇒ −2a > −2b"],
+  ["δ-окрестность","(a−δ; a+δ), длина 2δ","a=2, δ=0,5 → (1,5; 2,5)"]
+].map(c=>'<div class="cheat"><h4>'+c[0]+'</h4><div class="fm">'+esc(c[1])+"</div><p>"+esc(c[2])+"</p></div>").join("");
+
+/* ================= ПЕЧАТЬ / TXT ================= */
+const PRINT_DATA=[
+  {t:"Числовые множества",items:[
+    {q:"Распределите числа −8; 0; 15; 3/7; 0,(2); √5; π; 4,(0) по наименьшим множествам ℕ, ℤ, ℚ, I.",a:"−8 ∈ ℤ; 0 ∈ ℤ; 15 ∈ ℕ; 3/7 ∈ ℚ; 0,(2) = 2/9 ∈ ℚ; √5 ∈ I; π ∈ I; 4,(0) = 4 ∈ ℕ."}]},
+  {t:"Периодические дроби → обыкновенные",items:[
+    {q:"0,(7)",a:"7/9"},{q:"0,(21)",a:"21/99 = 7/33"},{q:"0,4(6)",a:"(46−4)/90 = 42/90 = 7/15"},{q:"1,2(3)",a:"(123−12)/90 = 111/90 = 37/30"},{q:"0,1(6)",a:"(16−1)/90 = 15/90 = 1/6"}]},
+  {t:"Обыкновенные → десятичные (укажите период)",items:[
+    {q:"5/8",a:"0,625 (конечная)"},{q:"7/12",a:"0,58(3)"},{q:"5/11",a:"0,(45)"},{q:"4/15",a:"0,2(6)"}]},
+  {t:"Равенство дробей (проверьте через ad = bc)",items:[
+    {q:"3/7 и 9/21",a:"равны: 3·21 = 7·9 = 63"},{q:"2/5 и 6/16",a:"не равны: 2·16 = 32 ≠ 5·6 = 30"}]},
+  {t:"Абсолютная погрешность",items:[
+    {q:"2483 рабочих округлили до 2500. |Δx| = ?",a:"|2483 − 2500| = 17"},{q:"То же число округлили до 2480. |Δx| = ?",a:"|2483 − 2480| = 3"}]},
+  {t:"Относительная погрешность (в %)",items:[
+    {q:"a = 250, |Δx| = 5",a:"δ = 5/250 = 0,02 = 2%"},{q:"a = 4000, |Δx| = 20",a:"δ = 20/4000 = 0,005 = 0,5%"}]},
+  {t:"По границам",items:[
+    {q:"Длина детали: 41 ≤ x ≤ 43 см. Запишите x = a ± h.",a:"a = (41+43)/2 = 42; h = (43−41)/2 = 1; x = 42 ± 1 см."}]},
+  {t:"Какое измерение точнее?",items:[
+    {q:"Длина 5,0 ± 0,1 м или толщина 3,0 ± 0,1 см?",a:"δ₁ = 0,1/5,0 = 2%; δ₂ = 0,1/3,0 ≈ 3,3%. Первое измерение точнее."}]},
+  {t:"Значащие цифры (сколько?)",items:[
+    {q:"0,3050",a:"4 (3,0,5,0)"},{q:"30,05",a:"4 (3,0,0,5)"},{q:"200,400",a:"6 (2,0,0,4,0,0)"},{q:"0,00120",a:"3 (1,2,0)"}]},
+  {t:"Верные цифры",items:[
+    {q:"a = 4,7281; Δa = 0,006. Какие цифры верны в широком смысле?",a:"Верны 4, 7, 2 (разряды 1; 0,1; 0,01 ≥ 0,006). Цифра 8 — сомнительная (0,001 < 0,006)."}]},
+  {t:"Строгое округление",items:[
+    {q:"63,48 до десятых",a:"63,5 (правило 1: 8 > 5)"},{q:"63,45 до десятых",a:"63,4 (правило 3: 4 — чётная)"},{q:"63,55 до десятых",a:"63,6 (правило 3: 5 — нечётная)"},{q:"63,451 до десятых",a:"63,5 (правило 1: за 5 есть значащая 1)"},{q:"2,5 до единиц",a:"2"},{q:"3,5 до единиц",a:"4"},{q:"1284 до сотен",a:"1300"}]},
+  {t:"Промежутки",items:[
+    {q:"Запишите промежутком −3 ≤ x < 5 и найдите его длину.",a:"[−3; 5); длина 5 − (−3) = 8."},{q:"Запишите δ-окрестность точки a = 2 радиуса δ = 0,5.",a:"(1,5; 2,5)."}]},
+  {t:"ФСУ и устный счёт",items:[
+    {q:"102²",a:"(100+2)² = 10000 + 400 + 4 = 10404"},{q:"98²",a:"(100−2)² = 10000 − 400 + 4 = 9604"},{q:"103 · 97",a:"(100+3)(100−3) = 10000 − 9 = 9991"},{q:"Раскройте (x + 4)²",a:"x² + 8x + 16"}]},
+  {t:"Неравенства",items:[
+    {q:"Известно a < b. Сравните −3a и −3b.",a:"−3a > −3b (умножение на отрицательное число меняет знак)."},{q:"Что получится, если обе части a < b умножить на 0?",a:"Равенство 0 = 0."}]}
+];
+(function(){
+  let num=0;
+  $("#printTasks").innerHTML="<ol>"+PRINT_DATA.map(sec=>{
+    return "<li><b>"+sec.t+".</b><ul>"+sec.items.map(it=>{num++;return "<li>"+esc(it.q)+"</li>";}).join("")+"</ul></li>";
+  }).join("")+"</ol>";
+  let n2=0;
+  $("#printAnswers").innerHTML='<ol class="p-ans">'+PRINT_DATA.map(sec=>{
+    return "<li><b>"+sec.t+".</b> "+sec.items.map(it=>{n2++;return "("+n2+") "+esc(it.a);}).join(" ")+"</li>";
+  }).join("")+"</ol>";
+})();
+function doPrint(){AudioFX.play("click");setTimeout(()=>window.print(),60);}
+$("#printBtn").addEventListener("click",doPrint);
+$("#printBtn2").addEventListener("click",doPrint);
+$("#txtBtn").addEventListener("click",()=>{
+  const L=[];
+  L.push("РАЗДЕЛ 1. ДЕЙСТВИТЕЛЬНЫЕ ЧИСЛА. ПРИБЛИЖЕННЫЕ ВЫЧИСЛЕНИЯ");
+  L.push("Задания для самостоятельной работы (строгие правила округления!)");
+  L.push("========================================================");L.push("");
+  let n=0;const ans=[];let n2=0;
+  PRINT_DATA.forEach((sec,i)=>{
+    L.push((i+1)+". "+sec.t.toUpperCase());
+    sec.items.forEach(it=>{n++;L.push("   "+n+") "+it.q);n2++;ans.push(n2+") "+it.a);});
+    L.push("");
+  });
+  L.push("========================================================");
+  L.push("ОТВЕТЫ");L.push("");
+  ans.forEach(a=>L.push(a));
+  const blob=new Blob(["\uFEFF"+L.join("\r\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="zadaniya_razdel1.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("Файл заданий сохранён","ok");AudioFX.play("ok");
+});
+
+/* ================= СТАРТ ================= */
+applyTheme(state.theme||"dark");
+renderSound();
+buildQuizzes();
+renderProgress();
+</script>
+</body>
+</html>
